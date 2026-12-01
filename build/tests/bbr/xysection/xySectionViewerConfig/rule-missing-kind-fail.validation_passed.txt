@@ -1,5 +1,5 @@
 Validation report for ogc.bbr.xysection.xySectionViewerConfig - XY section viewer configuration
-Generated 2026-11-03T09:55:15.258535+00:00
+Generated 2026-12-01T10:16:21.557065+00:00
 === General ===
 Test was expected to fail and it did.
 === End General ===
@@ -14,8 +14,30 @@ Using rule-missing-kind-fail.json from test resources
 ValidationError: 'kind' is a required property
 
 Failed validating 'required' in schema['properties']['rules']['items']:
-    {'additionalProperties': False,
-     'properties': {'elevation': {'$ref': '#/$defs/elevation'},
+    {'type': 'object',
+     'additionalProperties': False,
+     'required': ['source', 'kind', 'geometry'],
+     'properties': {'source': {'description': 'Top-level collection of the '
+                                              'document to classify, e.g. '
+                                              '`solids`, `parcels`, '
+                                              '`faces`, `rings`, or the '
+                                              'derived `surfaces` (shells '
+                                              'no solid uses).\n',
+                               'type': 'string',
+                               'minLength': 1},
+                    'kind': {'description': 'Identifier grouping this '
+                                            "rule's features, e.g. `unit`.",
+                             'type': 'string',
+                             'minLength': 1},
+                    'group': {'description': 'Groups several kinds under '
+                                             'one heading and select-all. '
+                                             'Defaults to `kind`.',
+                              'type': 'string',
+                              'minLength': 1},
+                    'kindLabel': {'description': 'Human-readable name for '
+                                                 'this kind, e.g. '
+                                                 '`Principal units`.',
+                                  'type': 'string'},
                     'geometry': {'description': "How the feature's "
                                                 'topology is turned into a '
                                                 'shape.\n'
@@ -32,27 +54,8 @@ Failed validating 'required' in schema['properties']['rules']['items']:
                                           'polygon',
                                           'face',
                                           'ring']},
-                    'group': {'description': 'Groups several kinds under '
-                                             'one heading and select-all. '
-                                             'Defaults to `kind`.',
-                              'minLength': 1,
-                              'type': 'string'},
-                    'initiallyVisible': {'description': 'Whether the '
-                                                        'feature is shown '
-                                                        'when the view '
-                                                        'opens. Default '
-                                                        'true.',
-                                         'type': 'boolean'},
-                    'kind': {'description': 'Identifier grouping this '
-                                            "rule's features, e.g. `unit`.",
-                             'minLength': 1,
-                             'type': 'string'},
-                    'kindLabel': {'description': 'Human-readable name for '
-                                                 'this kind, e.g. '
-                                                 '`Principal units`.',
-                                  'type': 'string'},
-                    'label': {'additionalProperties': False,
-                              'description': "Where a feature's label "
+                    'match': {'$ref': '#/$defs/match'},
+                    'label': {'description': "Where a feature's label "
                                              'comes from: the first of '
                                              '`properties` (dot-separated '
                                              'paths) that resolves to a '
@@ -63,24 +66,21 @@ Failed validating 'required' in schema['properties']['rules']['items']:
                                              'Omitted, the view uses '
                                              'appellation, description, '
                                              'then name.\n',
-                              'properties': {'fallback': {'type': 'string'},
-                                             'properties': {'items': {'type': 'string'},
-                                                            'type': 'array'}},
-                              'type': 'object'},
-                    'match': {'$ref': '#/$defs/match'},
-                    'source': {'description': 'Top-level collection of the '
-                                              'document to classify, e.g. '
-                                              '`solids`, `parcels`, '
-                                              '`faces`, `rings`, or the '
-                                              'derived `surfaces` (shells '
-                                              'no solid uses).\n',
-                               'minLength': 1,
-                               'type': 'string'},
-                    'style': {'$ref': '#/$defs/style'}},
-     'required': ['source', 'kind', 'geometry'],
-     'type': 'object'}
+                              'type': 'object',
+                              'additionalProperties': False,
+                              'properties': {'properties': {'type': 'array',
+                                                            'items': {'type': 'string'}},
+                                             'fallback': {'type': 'string'}}},
+                    'style': {'$ref': '#/$defs/style'},
+                    'initiallyVisible': {'description': 'Whether the '
+                                                        'feature is shown '
+                                                        'when the view '
+                                                        'opens. Default '
+                                                        'true.',
+                                         'type': 'boolean'},
+                    'elevation': {'$ref': '#/$defs/elevation'}}}
 
 On instance['rules'][0]:
-    {'geometry': 'solid', 'source': 'solids'}
+    {'source': 'solids', 'geometry': 'solid'}
 === End JSON Schema ===
 

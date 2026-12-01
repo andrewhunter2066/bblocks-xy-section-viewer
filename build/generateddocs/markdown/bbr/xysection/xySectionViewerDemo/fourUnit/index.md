@@ -5684,7 +5684,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.bbr.xysection.xySectionViewerDemo.fourUnit
   register: https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-09-30'
+  dateOfLastChange: '2026-10-01'
 
 ```
 

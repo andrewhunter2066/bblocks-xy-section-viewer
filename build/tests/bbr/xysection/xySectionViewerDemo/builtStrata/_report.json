@@ -2,7 +2,7 @@
   "title": "Validation report for ogc.bbr.xysection.xySectionViewerDemo.builtStrata - XY Section demo: built strata",
   "bblockName": "XY Section demo: built strata",
   "bblockId": "ogc.bbr.xysection.xySectionViewerDemo.builtStrata",
-  "generated": "2026-11-03T09:55:15.299625+00:00",
+  "generated": "2026-12-01T10:16:21.599125+00:00",
   "result": true,
   "items": [
     {
@@ -16,6 +16,7 @@
         "language": "application/json"
       },
       "result": true,
+      "hasWarnings": false,
       "sections": [
         {
           "name": "FILES",
@@ -43,6 +44,7 @@
     }
   ],
   "globalErrors": {},
+  "hasWarnings": false,
   "counts": {
     "total": 1,
     "passed": 1,

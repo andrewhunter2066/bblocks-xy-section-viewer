@@ -9,6 +9,14 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
         <style>
+            .entry-message.text-warning-emphasis,
+            .entry-message.text-danger {
+                border-left: 3px solid var(--bs-warning);
+                padding-left: .4rem;
+            }
+            .entry-message.text-danger {
+                border-left-color: var(--bs-danger);
+            }
             .entry-message {
                 white-space: pre-wrap;
                 font-size: 80%;
@@ -64,7 +72,7 @@
     <body>
         <div class="container">
             <h1 class="title">Building blocks validation report</h1>
-            <small class="datetime">Generated at 2026-11-03T09:55:15.319538+00:00</small>
+            <small class="datetime">Generated at 2026-12-01T10:16:21.620934+00:00</small>
                 <p class="summary fw-semibold text-success">
                     Number of passing building blocks: 3 / 3 (100%)
                 </p>
@@ -117,9 +125,11 @@
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-files ">Using empty-config.json from test resources</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
                                                     </div>
@@ -149,22 +159,25 @@
                                                                     <div class="font-monospace subsection-title mt-2">General</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-files ">Using exclude-without-property-fail.json from test resources</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-json_schema text-danger">ValidationError: &#x27;property&#x27; is a required property
 
 Failed validating &#x27;required&#x27; in schema[&#x27;properties&#x27;][&#x27;xySection&#x27;][&#x27;properties&#x27;][&#x27;exclude&#x27;][&#x27;items&#x27;]:
-    {&#x27;additionalProperties&#x27;: False,
-     &#x27;properties&#x27;: {&#x27;property&#x27;: {&#x27;minLength&#x27;: 1, &#x27;type&#x27;: &#x27;string&#x27;},
-                    &#x27;source&#x27;: {&#x27;minLength&#x27;: 1, &#x27;type&#x27;: &#x27;string&#x27;}},
+    {&#x27;type&#x27;: &#x27;object&#x27;,
+     &#x27;additionalProperties&#x27;: False,
      &#x27;required&#x27;: [&#x27;source&#x27;, &#x27;property&#x27;],
-     &#x27;type&#x27;: &#x27;object&#x27;}
+     &#x27;properties&#x27;: {&#x27;source&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;, &#x27;minLength&#x27;: 1},
+                    &#x27;property&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;, &#x27;minLength&#x27;: 1}}}
 
 On instance[&#x27;xySection&#x27;][&#x27;exclude&#x27;][0]:
     {&#x27;source&#x27;: &#x27;occupationFeatures&#x27;}</div>
@@ -195,27 +208,30 @@ On instance[&#x27;xySection&#x27;][&#x27;exclude&#x27;][0]:
                                                                     <div class="font-monospace subsection-title mt-2">General</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-files ">Using follow-without-role-fail.json from test resources</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-json_schema text-danger">ValidationError: &#x27;role&#x27; is a required property
 
 Failed validating &#x27;required&#x27; in schema[&#x27;properties&#x27;][&#x27;xySection&#x27;][&#x27;properties&#x27;][&#x27;boundary&#x27;][&#x27;items&#x27;][&#x27;properties&#x27;][&#x27;follow&#x27;]:
-    {&#x27;additionalProperties&#x27;: False,
-     &#x27;description&#x27;: &#x27;Instead of drawing the matched feature, follow its &#x27;
+    {&#x27;description&#x27;: &#x27;Instead of drawing the matched feature, follow its &#x27;
                     &#x27;`topology.relationships` entry with this `role` to &#x27;
                     &#x27;the feature its `href` names (in `source`, default &#x27;
                     &#x27;the same collection), e.g. from a strata scheme to &#x27;
                     &#x27;its containing primary parcel.\n&#x27;,
-     &#x27;properties&#x27;: {&#x27;role&#x27;: {&#x27;minLength&#x27;: 1, &#x27;type&#x27;: &#x27;string&#x27;},
-                    &#x27;source&#x27;: {&#x27;minLength&#x27;: 1, &#x27;type&#x27;: &#x27;string&#x27;}},
+     &#x27;type&#x27;: &#x27;object&#x27;,
+     &#x27;additionalProperties&#x27;: False,
      &#x27;required&#x27;: [&#x27;role&#x27;],
-     &#x27;type&#x27;: &#x27;object&#x27;}
+     &#x27;properties&#x27;: {&#x27;role&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;, &#x27;minLength&#x27;: 1},
+                    &#x27;source&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;, &#x27;minLength&#x27;: 1}}}
 
 On instance[&#x27;xySection&#x27;][&#x27;boundary&#x27;][0][&#x27;follow&#x27;]:
     {&#x27;source&#x27;: &#x27;parcels&#x27;}</div>
@@ -246,21 +262,24 @@ On instance[&#x27;xySection&#x27;][&#x27;boundary&#x27;][0][&#x27;follow&#x27;]:
                                                                     <div class="font-monospace subsection-title mt-2">General</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-files ">Using level-label-key-fail.json from test resources</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-json_schema text-danger">ValidationError: &#x27;ground&#x27; does not match &#x27;^-?[0-9]+(\\.[0-9]+)?$&#x27;
 
 Failed validating &#x27;pattern&#x27; in schema[&#x27;properties&#x27;][&#x27;xySection&#x27;][&#x27;properties&#x27;][&#x27;levelLabels&#x27;][&#x27;propertyNames&#x27;]:
     {&#x27;description&#x27;: &#x27;A level number, as an object key, e.g. `&quot;1&quot;` or &#x27;
                     &#x27;`&quot;-1&quot;`.&#x27;,
-     &#x27;pattern&#x27;: &#x27;^-?[0-9]+(\\.[0-9]+)?$&#x27;,
-     &#x27;type&#x27;: &#x27;string&#x27;}
+     &#x27;type&#x27;: &#x27;string&#x27;,
+     &#x27;pattern&#x27;: &#x27;^-?[0-9]+(\\.[0-9]+)?$&#x27;}
 
 On instance[&#x27;xySection&#x27;][&#x27;levelLabels&#x27;]:
     &#x27;ground&#x27;</div>
@@ -291,20 +310,23 @@ On instance[&#x27;xySection&#x27;][&#x27;levelLabels&#x27;]:
                                                                     <div class="font-monospace subsection-title mt-2">General</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-files ">Using negative-padding-fail.json from test resources</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-json_schema text-danger">ValidationError: -1 is less than the minimum of 0
 
 Failed validating &#x27;minimum&#x27; in schema[&#x27;properties&#x27;][&#x27;xySection&#x27;][&#x27;properties&#x27;][&#x27;padding&#x27;]:
     {&#x27;description&#x27;: &#x27;Metres of margin around the drawing. Default 2.&#x27;,
-     &#x27;minimum&#x27;: 0,
-     &#x27;type&#x27;: &#x27;number&#x27;}
+     &#x27;type&#x27;: &#x27;number&#x27;,
+     &#x27;minimum&#x27;: 0}
 
 On instance[&#x27;xySection&#x27;][&#x27;padding&#x27;]:
     -1</div>
@@ -334,9 +356,11 @@ On instance[&#x27;xySection&#x27;][&#x27;padding&#x27;]:
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-files ">Using numeric-match.json from test resources</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
                                                     </div>
@@ -366,19 +390,44 @@ On instance[&#x27;xySection&#x27;][&#x27;padding&#x27;]:
                                                                     <div class="font-monospace subsection-title mt-2">General</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-files ">Using rule-missing-kind-fail.json from test resources</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-json_schema text-danger">ValidationError: &#x27;kind&#x27; is a required property
 
 Failed validating &#x27;required&#x27; in schema[&#x27;properties&#x27;][&#x27;rules&#x27;][&#x27;items&#x27;]:
-    {&#x27;additionalProperties&#x27;: False,
-     &#x27;properties&#x27;: {&#x27;elevation&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/elevation&#x27;},
+    {&#x27;type&#x27;: &#x27;object&#x27;,
+     &#x27;additionalProperties&#x27;: False,
+     &#x27;required&#x27;: [&#x27;source&#x27;, &#x27;kind&#x27;, &#x27;geometry&#x27;],
+     &#x27;properties&#x27;: {&#x27;source&#x27;: {&#x27;description&#x27;: &#x27;Top-level collection of the &#x27;
+                                              &#x27;document to classify, e.g. &#x27;
+                                              &#x27;`solids`, `parcels`, &#x27;
+                                              &#x27;`faces`, `rings`, or the &#x27;
+                                              &#x27;derived `surfaces` (shells &#x27;
+                                              &#x27;no solid uses).\n&#x27;,
+                               &#x27;type&#x27;: &#x27;string&#x27;,
+                               &#x27;minLength&#x27;: 1},
+                    &#x27;kind&#x27;: {&#x27;description&#x27;: &#x27;Identifier grouping this &#x27;
+                                            &quot;rule&#x27;s features, e.g. `unit`.&quot;,
+                             &#x27;type&#x27;: &#x27;string&#x27;,
+                             &#x27;minLength&#x27;: 1},
+                    &#x27;group&#x27;: {&#x27;description&#x27;: &#x27;Groups several kinds under &#x27;
+                                             &#x27;one heading and select-all. &#x27;
+                                             &#x27;Defaults to `kind`.&#x27;,
+                              &#x27;type&#x27;: &#x27;string&#x27;,
+                              &#x27;minLength&#x27;: 1},
+                    &#x27;kindLabel&#x27;: {&#x27;description&#x27;: &#x27;Human-readable name for &#x27;
+                                                 &#x27;this kind, e.g. &#x27;
+                                                 &#x27;`Principal units`.&#x27;,
+                                  &#x27;type&#x27;: &#x27;string&#x27;},
                     &#x27;geometry&#x27;: {&#x27;description&#x27;: &quot;How the feature&#x27;s &quot;
                                                 &#x27;topology is turned into a &#x27;
                                                 &#x27;shape.\n&#x27;
@@ -395,27 +444,8 @@ Failed validating &#x27;required&#x27; in schema[&#x27;properties&#x27;][&#x27;r
                                           &#x27;polygon&#x27;,
                                           &#x27;face&#x27;,
                                           &#x27;ring&#x27;]},
-                    &#x27;group&#x27;: {&#x27;description&#x27;: &#x27;Groups several kinds under &#x27;
-                                             &#x27;one heading and select-all. &#x27;
-                                             &#x27;Defaults to `kind`.&#x27;,
-                              &#x27;minLength&#x27;: 1,
-                              &#x27;type&#x27;: &#x27;string&#x27;},
-                    &#x27;initiallyVisible&#x27;: {&#x27;description&#x27;: &#x27;Whether the &#x27;
-                                                        &#x27;feature is shown &#x27;
-                                                        &#x27;when the view &#x27;
-                                                        &#x27;opens. Default &#x27;
-                                                        &#x27;true.&#x27;,
-                                         &#x27;type&#x27;: &#x27;boolean&#x27;},
-                    &#x27;kind&#x27;: {&#x27;description&#x27;: &#x27;Identifier grouping this &#x27;
-                                            &quot;rule&#x27;s features, e.g. `unit`.&quot;,
-                             &#x27;minLength&#x27;: 1,
-                             &#x27;type&#x27;: &#x27;string&#x27;},
-                    &#x27;kindLabel&#x27;: {&#x27;description&#x27;: &#x27;Human-readable name for &#x27;
-                                                 &#x27;this kind, e.g. &#x27;
-                                                 &#x27;`Principal units`.&#x27;,
-                                  &#x27;type&#x27;: &#x27;string&#x27;},
-                    &#x27;label&#x27;: {&#x27;additionalProperties&#x27;: False,
-                              &#x27;description&#x27;: &quot;Where a feature&#x27;s label &quot;
+                    &#x27;match&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/match&#x27;},
+                    &#x27;label&#x27;: {&#x27;description&#x27;: &quot;Where a feature&#x27;s label &quot;
                                              &#x27;comes from: the first of &#x27;
                                              &#x27;`properties` (dot-separated &#x27;
                                              &#x27;paths) that resolves to a &#x27;
@@ -426,25 +456,22 @@ Failed validating &#x27;required&#x27; in schema[&#x27;properties&#x27;][&#x27;r
                                              &#x27;Omitted, the view uses &#x27;
                                              &#x27;appellation, description, &#x27;
                                              &#x27;then name.\n&#x27;,
-                              &#x27;properties&#x27;: {&#x27;fallback&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;},
-                                             &#x27;properties&#x27;: {&#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;},
-                                                            &#x27;type&#x27;: &#x27;array&#x27;}},
-                              &#x27;type&#x27;: &#x27;object&#x27;},
-                    &#x27;match&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/match&#x27;},
-                    &#x27;source&#x27;: {&#x27;description&#x27;: &#x27;Top-level collection of the &#x27;
-                                              &#x27;document to classify, e.g. &#x27;
-                                              &#x27;`solids`, `parcels`, &#x27;
-                                              &#x27;`faces`, `rings`, or the &#x27;
-                                              &#x27;derived `surfaces` (shells &#x27;
-                                              &#x27;no solid uses).\n&#x27;,
-                               &#x27;minLength&#x27;: 1,
-                               &#x27;type&#x27;: &#x27;string&#x27;},
-                    &#x27;style&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/style&#x27;}},
-     &#x27;required&#x27;: [&#x27;source&#x27;, &#x27;kind&#x27;, &#x27;geometry&#x27;],
-     &#x27;type&#x27;: &#x27;object&#x27;}
+                              &#x27;type&#x27;: &#x27;object&#x27;,
+                              &#x27;additionalProperties&#x27;: False,
+                              &#x27;properties&#x27;: {&#x27;properties&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
+                                                            &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;}},
+                                             &#x27;fallback&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;}}},
+                    &#x27;style&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/style&#x27;},
+                    &#x27;initiallyVisible&#x27;: {&#x27;description&#x27;: &#x27;Whether the &#x27;
+                                                        &#x27;feature is shown &#x27;
+                                                        &#x27;when the view &#x27;
+                                                        &#x27;opens. Default &#x27;
+                                                        &#x27;true.&#x27;,
+                                         &#x27;type&#x27;: &#x27;boolean&#x27;},
+                    &#x27;elevation&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/elevation&#x27;}}}
 
 On instance[&#x27;rules&#x27;][0]:
-    {&#x27;geometry&#x27;: &#x27;solid&#x27;, &#x27;source&#x27;: &#x27;solids&#x27;}</div>
+    {&#x27;source&#x27;: &#x27;solids&#x27;, &#x27;geometry&#x27;: &#x27;solid&#x27;}</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -472,13 +499,16 @@ On instance[&#x27;rules&#x27;][0]:
                                                                     <div class="font-monospace subsection-title mt-2">General</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-files ">Using section-z-string-fail.json from test resources</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-json_schema text-danger">ValidationError: &#x27;21.5&#x27; is not of type &#x27;number&#x27;
 
@@ -514,13 +544,16 @@ On instance[&#x27;xySection&#x27;][&#x27;sectionZ&#x27;][&#x27;1&#x27;]:
                                                                     <div class="font-monospace subsection-title mt-2">General</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-files ">Using show-context-string-fail.json from test resources</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-json_schema text-danger">ValidationError: &#x27;yes&#x27; is not of type &#x27;boolean&#x27;
 
@@ -557,9 +590,11 @@ On instance[&#x27;xySection&#x27;][&#x27;showContext&#x27;]:
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-files ">Using three-js-rules.json from test resources</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
                                                     </div>
@@ -589,13 +624,16 @@ On instance[&#x27;xySection&#x27;][&#x27;showContext&#x27;]:
                                                                     <div class="font-monospace subsection-title mt-2">General</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-files ">Using unknown-geometry-fail.json from test resources</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-json_schema text-danger">ValidationError: &#x27;mesh&#x27; is not one of [&#x27;solid&#x27;, &#x27;open-shell&#x27;, &#x27;polygon&#x27;, &#x27;face&#x27;, &#x27;ring&#x27;]
 
@@ -636,117 +674,117 @@ On instance[&#x27;rules&#x27;][0][&#x27;geometry&#x27;]:
                                                                     <div class="font-monospace subsection-title mt-2">General</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-files ">Using unknown-member-fail.json from test resources</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-json_schema text-danger">ValidationError: Additional properties are not allowed (&#x27;ruls&#x27; was unexpected)
 
 Failed validating &#x27;additionalProperties&#x27; in schema:
-    {&#x27;$defs&#x27;: {&#x27;boundaryEntry&#x27;: {&#x27;additionalProperties&#x27;: False,
-                                 &#x27;properties&#x27;: {&#x27;follow&#x27;: {&#x27;additionalProperties&#x27;: False,
-                                                           &#x27;description&#x27;: &#x27;Instead &#x27;
-                                                                          &#x27;of &#x27;
-                                                                          &#x27;drawing &#x27;
-                                                                          &#x27;the &#x27;
-                                                                          &#x27;matched &#x27;
-                                                                          &#x27;feature, &#x27;
-                                                                          &#x27;follow &#x27;
-                                                                          &#x27;its &#x27;
-                                                                          &#x27;`topology.relationships` &#x27;
-                                                                          &#x27;entry &#x27;
-                                                                          &#x27;with &#x27;
-                                                                          &#x27;this &#x27;
-                                                                          &#x27;`role` &#x27;
-                                                                          &#x27;to &#x27;
-                                                                          &#x27;the &#x27;
-                                                                          &#x27;feature &#x27;
-                                                                          &#x27;its &#x27;
-                                                                          &#x27;`href` &#x27;
-                                                                          &#x27;names &#x27;
-                                                                          &#x27;(in &#x27;
-                                                                          &#x27;`source`, &#x27;
-                                                                          &#x27;default &#x27;
-                                                                          &#x27;the &#x27;
-                                                                          &#x27;same &#x27;
-                                                                          &#x27;collection), &#x27;
-                                                                          &#x27;e.g. &#x27;
-                                                                          &#x27;from &#x27;
-                                                                          &#x27;a &#x27;
-                                                                          &#x27;strata &#x27;
-                                                                          &#x27;scheme &#x27;
-                                                                          &#x27;to &#x27;
-                                                                          &#x27;its &#x27;
-                                                                          &#x27;containing &#x27;
-                                                                          &#x27;primary &#x27;
-                                                                          &#x27;parcel.\n&#x27;,
-                                                           &#x27;properties&#x27;: {&#x27;role&#x27;: {&#x27;minLength&#x27;: 1,
-                                                                                   &#x27;type&#x27;: &#x27;string&#x27;},
-                                                                          &#x27;source&#x27;: {&#x27;minLength&#x27;: 1,
-                                                                                     &#x27;type&#x27;: &#x27;string&#x27;}},
-                                                           &#x27;required&#x27;: [&#x27;role&#x27;],
-                                                           &#x27;type&#x27;: &#x27;object&#x27;},
-                                                &#x27;match&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/match&#x27;},
-                                                &#x27;source&#x27;: {&#x27;description&#x27;: &#x27;Collection &#x27;
-                                                                          &#x27;to &#x27;
-                                                                          &#x27;choose &#x27;
-                                                                          &#x27;from. &#x27;
-                                                                          &#x27;Default &#x27;
-                                                                          &#x27;`parcels`.&#x27;,
-                                                           &#x27;minLength&#x27;: 1,
-                                                           &#x27;type&#x27;: &#x27;string&#x27;}},
-                                 &#x27;type&#x27;: &#x27;object&#x27;},
-               &#x27;elevation&#x27;: {&#x27;description&#x27;: &#x27;Used by the 3D and globe &#x27;
-                                            &#x27;views; ignored by the XY &#x27;
-                                            &#x27;Section view, which always &#x27;
-                                            &quot;sections at each floor&#x27;s &quot;
-                                            &#x27;height.\n&#x27;
-                                            &#x27;Accepted so that shared &#x27;
-                                            &#x27;configurations validate.\n&#x27;,
-                             &#x27;oneOf&#x27;: [{&#x27;enum&#x27;: [&#x27;preserve&#x27;, &#x27;flatten&#x27;]},
-                                       {&#x27;additionalProperties&#x27;: False,
-                                        &#x27;properties&#x27;: {&#x27;flattenTo&#x27;: {&#x27;type&#x27;: &#x27;number&#x27;}},
-                                        &#x27;required&#x27;: [&#x27;flattenTo&#x27;],
-                                        &#x27;type&#x27;: &#x27;object&#x27;}]},
-               &#x27;levelKey&#x27;: {&#x27;description&#x27;: &#x27;A level number, as an object &#x27;
-                                           &#x27;key, e.g. `&quot;1&quot;` or `&quot;-1&quot;`.&#x27;,
-                            &#x27;pattern&#x27;: &#x27;^-?[0-9]+(\\.[0-9]+)?$&#x27;,
-                            &#x27;type&#x27;: &#x27;string&#x27;},
-               &#x27;match&#x27;: {&#x27;additionalProperties&#x27;: False,
-                         &#x27;description&#x27;: &#x27;Restricts to features whose &#x27;
-                                        &#x27;property value (or any value, for &#x27;
-                                        &#x27;an array) equals one of &#x27;
-                                        &#x27;`values`.\n&#x27;
-                                        &#x27;String values may be literals, &#x27;
-                                        &#x27;CURIEs expanded against the &#x27;
-                                        &quot;document&#x27;s own `@context`, or &quot;
-                                        &#x27;full URIs; both sides are &#x27;
-                                        &#x27;expanded before comparing.\n&#x27;
-                                        &#x27;Numbers and booleans compare as &#x27;
-                                        &#x27;themselves (e.g. &#x27;
-                                        &#x27;`properties.floors` values).\n&#x27;,
-                         &#x27;properties&#x27;: {&#x27;property&#x27;: {&#x27;description&#x27;: &#x27;Dot-separated &#x27;
-                                                                    &#x27;path &#x27;
-                                                                    &#x27;into &#x27;
-                                                                    &#x27;the &#x27;
-                                                                    &#x27;feature, &#x27;
+    {&#x27;$schema&#x27;: &#x27;https://json-schema.org/draft/2020-12/schema&#x27;,
+     &#x27;title&#x27;: &#x27;XY section viewer configuration&#x27;,
+     &#x27;description&#x27;: &#x27;Per-block configuration for the XYSectionPlugin, the &#x27;
+                    &#x27;bblocks-viewer &quot;XY Section&quot; view of topo-feature &#x27;
+                    &#x27;documents (one horizontal section per floor level).\n&#x27;
+                    &#x27;A block declares it as a `resources` entry in its &#x27;
+                    &#x27;`bblock.json` with the role &#x27;
+                    &#x27;`https://github.com/ogcincubator/bblocks-xy-section-viewer/role/viewer-config`.\n&#x27;
+                    &#x27;\n&#x27;
+                    &#x27;`rules`, `defaults` and `kindOrder` are the &#x27;
+                    &#x27;rule-engine configuration shared with the Three.js &#x27;
+                    &#x27;TopoFeaturePlugin and the Cesium globe view, so a &#x27;
+                    &#x27;configuration written for either validates here; &#x27;
+                    &#x27;`xySection` holds the section-only options.\n&#x27;
+                    &#x27;Every member is optional: an omitted `rules` keeps &#x27;
+                    &quot;the plugin&#x27;s built-in rules (solids and open shells &quot;
+                    &#x27;sectioned, no parcels).\n&#x27;,
+     &#x27;type&#x27;: &#x27;object&#x27;,
+     &#x27;additionalProperties&#x27;: False,
+     &#x27;properties&#x27;: {&#x27;rules&#x27;: {&#x27;description&#x27;: &#x27;Ordered rules.\n&#x27;
+                                             &#x27;For each feature, the first &#x27;
+                                             &#x27;rule whose `source` is the &#x27;
+                                             &#x27;collection it came from and &#x27;
+                                             &#x27;whose `match` (if any) &#x27;
+                                             &#x27;applies decides how it is &#x27;
+                                             &#x27;drawn; a feature no rule &#x27;
+                                             &#x27;claims is not drawn.\n&#x27;
+                                             &#x27;A non-empty list replaces &#x27;
+                                             &#x27;the built-in rules &#x27;
+                                             &#x27;entirely.\n&#x27;,
+                              &#x27;type&#x27;: &#x27;array&#x27;,
+                              &#x27;items&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/rule&#x27;}},
+                    &#x27;defaults&#x27;: {&#x27;description&#x27;: &#x27;Defaults merged under &#x27;
+                                                &#x27;every rule; `style` is &#x27;
+                                                &#x27;merged key by key.&#x27;,
+                                 &#x27;type&#x27;: &#x27;object&#x27;,
+                                 &#x27;additionalProperties&#x27;: False,
+                                 &#x27;properties&#x27;: {&#x27;style&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/style&#x27;},
+                                                &#x27;elevation&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/elevation&#x27;}}},
+                    &#x27;kindOrder&#x27;: {&#x27;description&#x27;: &#x27;Preferred order of &#x27;
+                                                 &#x27;kinds, for viewers that &#x27;
+                                                 &#x27;list them.&#x27;,
+                                  &#x27;type&#x27;: &#x27;array&#x27;,
+                                  &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;}},
+                    &#x27;xySection&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/xySectionOptions&#x27;}},
+     &#x27;$defs&#x27;: {&#x27;rule&#x27;: {&#x27;type&#x27;: &#x27;object&#x27;,
+                        &#x27;additionalProperties&#x27;: False,
+                        &#x27;required&#x27;: [&#x27;source&#x27;, &#x27;kind&#x27;, &#x27;geometry&#x27;],
+                        &#x27;properties&#x27;: {&#x27;source&#x27;: {&#x27;description&#x27;: &#x27;Top-level &#x27;
+                                                                 &#x27;collection &#x27;
+                                                                 &#x27;of the &#x27;
+                                                                 &#x27;document &#x27;
+                                                                 &#x27;to &#x27;
+                                                                 &#x27;classify, &#x27;
+                                                                 &#x27;e.g. &#x27;
+                                                                 &#x27;`solids`, &#x27;
+                                                                 &#x27;`parcels`, &#x27;
+                                                                 &#x27;`faces`, &#x27;
+                                                                 &#x27;`rings`, &#x27;
+                                                                 &#x27;or the &#x27;
+                                                                 &#x27;derived &#x27;
+                                                                 &#x27;`surfaces` &#x27;
+                                                                 &#x27;(shells &#x27;
+                                                                 &#x27;no solid &#x27;
+                                                                 &#x27;uses).\n&#x27;,
+                                                  &#x27;type&#x27;: &#x27;string&#x27;,
+                                                  &#x27;minLength&#x27;: 1},
+                                       &#x27;kind&#x27;: {&#x27;description&#x27;: &#x27;Identifier &#x27;
+                                                               &#x27;grouping &#x27;
+                                                               &#x27;this &#x27;
+                                                               &quot;rule&#x27;s &quot;
+                                                               &#x27;features, &#x27;
+                                                               &#x27;e.g. &#x27;
+                                                               &#x27;`unit`.&#x27;,
+                                                &#x27;type&#x27;: &#x27;string&#x27;,
+                                                &#x27;minLength&#x27;: 1},
+                                       &#x27;group&#x27;: {&#x27;description&#x27;: &#x27;Groups &#x27;
+                                                                &#x27;several &#x27;
+                                                                &#x27;kinds &#x27;
+                                                                &#x27;under one &#x27;
+                                                                &#x27;heading &#x27;
+                                                                &#x27;and &#x27;
+                                                                &#x27;select-all. &#x27;
+                                                                &#x27;Defaults &#x27;
+                                                                &#x27;to &#x27;
+                                                                &#x27;`kind`.&#x27;,
+                                                 &#x27;type&#x27;: &#x27;string&#x27;,
+                                                 &#x27;minLength&#x27;: 1},
+                                       &#x27;kindLabel&#x27;: {&#x27;description&#x27;: &#x27;Human-readable &#x27;
+                                                                    &#x27;name &#x27;
+                                                                    &#x27;for &#x27;
+                                                                    &#x27;this &#x27;
+                                                                    &#x27;kind, &#x27;
                                                                     &#x27;e.g. &#x27;
-                                                                    &#x27;`properties.parcelState`.&#x27;,
-                                                     &#x27;minLength&#x27;: 1,
+                                                                    &#x27;`Principal &#x27;
+                                                                    &#x27;units`.&#x27;,
                                                      &#x27;type&#x27;: &#x27;string&#x27;},
-                                        &#x27;values&#x27;: {&#x27;items&#x27;: {&#x27;type&#x27;: [&#x27;string&#x27;,
-                                                                      &#x27;number&#x27;,
-                                                                      &#x27;boolean&#x27;]},
-                                                   &#x27;minItems&#x27;: 1,
-                                                   &#x27;type&#x27;: &#x27;array&#x27;}},
-                         &#x27;required&#x27;: [&#x27;property&#x27;, &#x27;values&#x27;],
-                         &#x27;type&#x27;: &#x27;object&#x27;},
-               &#x27;rule&#x27;: {&#x27;additionalProperties&#x27;: False,
-                        &#x27;properties&#x27;: {&#x27;elevation&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/elevation&#x27;},
                                        &#x27;geometry&#x27;: {&#x27;description&#x27;: &#x27;How &#x27;
                                                                    &#x27;the &#x27;
                                                                    &quot;feature&#x27;s &quot;
@@ -784,50 +822,8 @@ Failed validating &#x27;additionalProperties&#x27; in schema:
                                                              &#x27;polygon&#x27;,
                                                              &#x27;face&#x27;,
                                                              &#x27;ring&#x27;]},
-                                       &#x27;group&#x27;: {&#x27;description&#x27;: &#x27;Groups &#x27;
-                                                                &#x27;several &#x27;
-                                                                &#x27;kinds &#x27;
-                                                                &#x27;under one &#x27;
-                                                                &#x27;heading &#x27;
-                                                                &#x27;and &#x27;
-                                                                &#x27;select-all. &#x27;
-                                                                &#x27;Defaults &#x27;
-                                                                &#x27;to &#x27;
-                                                                &#x27;`kind`.&#x27;,
-                                                 &#x27;minLength&#x27;: 1,
-                                                 &#x27;type&#x27;: &#x27;string&#x27;},
-                                       &#x27;initiallyVisible&#x27;: {&#x27;description&#x27;: &#x27;Whether &#x27;
-                                                                           &#x27;the &#x27;
-                                                                           &#x27;feature &#x27;
-                                                                           &#x27;is &#x27;
-                                                                           &#x27;shown &#x27;
-                                                                           &#x27;when &#x27;
-                                                                           &#x27;the &#x27;
-                                                                           &#x27;view &#x27;
-                                                                           &#x27;opens. &#x27;
-                                                                           &#x27;Default &#x27;
-                                                                           &#x27;true.&#x27;,
-                                                            &#x27;type&#x27;: &#x27;boolean&#x27;},
-                                       &#x27;kind&#x27;: {&#x27;description&#x27;: &#x27;Identifier &#x27;
-                                                               &#x27;grouping &#x27;
-                                                               &#x27;this &#x27;
-                                                               &quot;rule&#x27;s &quot;
-                                                               &#x27;features, &#x27;
-                                                               &#x27;e.g. &#x27;
-                                                               &#x27;`unit`.&#x27;,
-                                                &#x27;minLength&#x27;: 1,
-                                                &#x27;type&#x27;: &#x27;string&#x27;},
-                                       &#x27;kindLabel&#x27;: {&#x27;description&#x27;: &#x27;Human-readable &#x27;
-                                                                    &#x27;name &#x27;
-                                                                    &#x27;for &#x27;
-                                                                    &#x27;this &#x27;
-                                                                    &#x27;kind, &#x27;
-                                                                    &#x27;e.g. &#x27;
-                                                                    &#x27;`Principal &#x27;
-                                                                    &#x27;units`.&#x27;,
-                                                     &#x27;type&#x27;: &#x27;string&#x27;},
-                                       &#x27;label&#x27;: {&#x27;additionalProperties&#x27;: False,
-                                                 &#x27;description&#x27;: &#x27;Where a &#x27;
+                                       &#x27;match&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/match&#x27;},
+                                       &#x27;label&#x27;: {&#x27;description&#x27;: &#x27;Where a &#x27;
                                                                 &quot;feature&#x27;s &quot;
                                                                 &#x27;label &#x27;
                                                                 &#x27;comes &#x27;
@@ -857,34 +853,56 @@ Failed validating &#x27;additionalProperties&#x27; in schema:
                                                                 &#x27;description, &#x27;
                                                                 &#x27;then &#x27;
                                                                 &#x27;name.\n&#x27;,
-                                                 &#x27;properties&#x27;: {&#x27;fallback&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;},
-                                                                &#x27;properties&#x27;: {&#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;},
-                                                                               &#x27;type&#x27;: &#x27;array&#x27;}},
-                                                 &#x27;type&#x27;: &#x27;object&#x27;},
-                                       &#x27;match&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/match&#x27;},
-                                       &#x27;source&#x27;: {&#x27;description&#x27;: &#x27;Top-level &#x27;
-                                                                 &#x27;collection &#x27;
-                                                                 &#x27;of the &#x27;
-                                                                 &#x27;document &#x27;
-                                                                 &#x27;to &#x27;
-                                                                 &#x27;classify, &#x27;
-                                                                 &#x27;e.g. &#x27;
-                                                                 &#x27;`solids`, &#x27;
-                                                                 &#x27;`parcels`, &#x27;
-                                                                 &#x27;`faces`, &#x27;
-                                                                 &#x27;`rings`, &#x27;
-                                                                 &#x27;or the &#x27;
-                                                                 &#x27;derived &#x27;
-                                                                 &#x27;`surfaces` &#x27;
-                                                                 &#x27;(shells &#x27;
-                                                                 &#x27;no solid &#x27;
-                                                                 &#x27;uses).\n&#x27;,
-                                                  &#x27;minLength&#x27;: 1,
-                                                  &#x27;type&#x27;: &#x27;string&#x27;},
-                                       &#x27;style&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/style&#x27;}},
-                        &#x27;required&#x27;: [&#x27;source&#x27;, &#x27;kind&#x27;, &#x27;geometry&#x27;],
-                        &#x27;type&#x27;: &#x27;object&#x27;},
-               &#x27;style&#x27;: {&#x27;additionalProperties&#x27;: False,
+                                                 &#x27;type&#x27;: &#x27;object&#x27;,
+                                                 &#x27;additionalProperties&#x27;: False,
+                                                 &#x27;properties&#x27;: {&#x27;properties&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
+                                                                               &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;}},
+                                                                &#x27;fallback&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;}}},
+                                       &#x27;style&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/style&#x27;},
+                                       &#x27;initiallyVisible&#x27;: {&#x27;description&#x27;: &#x27;Whether &#x27;
+                                                                           &#x27;the &#x27;
+                                                                           &#x27;feature &#x27;
+                                                                           &#x27;is &#x27;
+                                                                           &#x27;shown &#x27;
+                                                                           &#x27;when &#x27;
+                                                                           &#x27;the &#x27;
+                                                                           &#x27;view &#x27;
+                                                                           &#x27;opens. &#x27;
+                                                                           &#x27;Default &#x27;
+                                                                           &#x27;true.&#x27;,
+                                                            &#x27;type&#x27;: &#x27;boolean&#x27;},
+                                       &#x27;elevation&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/elevation&#x27;}}},
+               &#x27;match&#x27;: {&#x27;description&#x27;: &#x27;Restricts to features whose &#x27;
+                                        &#x27;property value (or any value, for &#x27;
+                                        &#x27;an array) equals one of &#x27;
+                                        &#x27;`values`.\n&#x27;
+                                        &#x27;String values may be literals, &#x27;
+                                        &#x27;CURIEs expanded against the &#x27;
+                                        &quot;document&#x27;s own `@context`, or &quot;
+                                        &#x27;full URIs; both sides are &#x27;
+                                        &#x27;expanded before comparing.\n&#x27;
+                                        &#x27;Numbers and booleans compare as &#x27;
+                                        &#x27;themselves (e.g. &#x27;
+                                        &#x27;`properties.floors` values).\n&#x27;,
+                         &#x27;type&#x27;: &#x27;object&#x27;,
+                         &#x27;additionalProperties&#x27;: False,
+                         &#x27;required&#x27;: [&#x27;property&#x27;, &#x27;values&#x27;],
+                         &#x27;properties&#x27;: {&#x27;property&#x27;: {&#x27;description&#x27;: &#x27;Dot-separated &#x27;
+                                                                    &#x27;path &#x27;
+                                                                    &#x27;into &#x27;
+                                                                    &#x27;the &#x27;
+                                                                    &#x27;feature, &#x27;
+                                                                    &#x27;e.g. &#x27;
+                                                                    &#x27;`properties.parcelState`.&#x27;,
+                                                     &#x27;type&#x27;: &#x27;string&#x27;,
+                                                     &#x27;minLength&#x27;: 1},
+                                        &#x27;values&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
+                                                   &#x27;minItems&#x27;: 1,
+                                                   &#x27;items&#x27;: {&#x27;type&#x27;: [&#x27;string&#x27;,
+                                                                      &#x27;number&#x27;,
+                                                                      &#x27;boolean&#x27;]}}}},
+               &#x27;style&#x27;: {&#x27;type&#x27;: &#x27;object&#x27;,
+                         &#x27;additionalProperties&#x27;: False,
                          &#x27;properties&#x27;: {&#x27;color&#x27;: {&#x27;description&#x27;: &#x27;Fill and &#x27;
                                                                  &#x27;outline &#x27;
                                                                  &#x27;colour: &#x27;
@@ -903,6 +921,19 @@ Failed validating &#x27;additionalProperties&#x27; in schema:
                                                                  &#x27;fixed &#x27;
                                                                  &#x27;palette.\n&#x27;,
                                                   &#x27;type&#x27;: &#x27;string&#x27;},
+                                        &#x27;opacity&#x27;: {&#x27;description&#x27;: &#x27;Fill &#x27;
+                                                                   &#x27;opacity, &#x27;
+                                                                   &#x27;0 &#x27;
+                                                                   &#x27;(transparent) &#x27;
+                                                                   &#x27;to 1 &#x27;
+                                                                   &#x27;(opaque). &#x27;
+                                                                   &#x27;Default &#x27;
+                                                                   &#x27;0.45 &#x27;
+                                                                   &#x27;for &#x27;
+                                                                   &#x27;sections.&#x27;,
+                                                    &#x27;type&#x27;: &#x27;number&#x27;,
+                                                    &#x27;minimum&#x27;: 0,
+                                                    &#x27;maximum&#x27;: 1},
                                         &#x27;lineColor&#x27;: {&#x27;description&#x27;: &#x27;Outline &#x27;
                                                                      &#x27;colour, &#x27;
                                                                      &#x27;as &#x27;
@@ -914,26 +945,137 @@ Failed validating &#x27;additionalProperties&#x27; in schema:
                                                                      &#x27;colour.&#x27;,
                                                       &#x27;type&#x27;: &#x27;string&#x27;},
                                         &#x27;lineStyle&#x27;: {&#x27;enum&#x27;: [&#x27;solid&#x27;,
-                                                               &#x27;dashed&#x27;]},
-                                        &#x27;opacity&#x27;: {&#x27;description&#x27;: &#x27;Fill &#x27;
-                                                                   &#x27;opacity, &#x27;
-                                                                   &#x27;0 &#x27;
-                                                                   &#x27;(transparent) &#x27;
-                                                                   &#x27;to 1 &#x27;
-                                                                   &#x27;(opaque). &#x27;
-                                                                   &#x27;Default &#x27;
-                                                                   &#x27;0.45 &#x27;
-                                                                   &#x27;for &#x27;
-                                                                   &#x27;sections.&#x27;,
-                                                    &#x27;maximum&#x27;: 1,
-                                                    &#x27;minimum&#x27;: 0,
-                                                    &#x27;type&#x27;: &#x27;number&#x27;}},
-                         &#x27;type&#x27;: &#x27;object&#x27;},
-               &#x27;xySectionOptions&#x27;: {&#x27;additionalProperties&#x27;: False,
-                                    &#x27;description&#x27;: &#x27;Section-only options. &#x27;
+                                                               &#x27;dashed&#x27;]}}},
+               &#x27;elevation&#x27;: {&#x27;description&#x27;: &#x27;Used by the 3D and globe &#x27;
+                                            &#x27;views; ignored by the XY &#x27;
+                                            &#x27;Section view, which always &#x27;
+                                            &quot;sections at each floor&#x27;s &quot;
+                                            &#x27;height.\n&#x27;
+                                            &#x27;Accepted so that shared &#x27;
+                                            &#x27;configurations validate.\n&#x27;,
+                             &#x27;oneOf&#x27;: [{&#x27;enum&#x27;: [&#x27;preserve&#x27;, &#x27;flatten&#x27;]},
+                                       {&#x27;type&#x27;: &#x27;object&#x27;,
+                                        &#x27;additionalProperties&#x27;: False,
+                                        &#x27;required&#x27;: [&#x27;flattenTo&#x27;],
+                                        &#x27;properties&#x27;: {&#x27;flattenTo&#x27;: {&#x27;type&#x27;: &#x27;number&#x27;}}}]},
+               &#x27;levelKey&#x27;: {&#x27;description&#x27;: &#x27;A level number, as an object &#x27;
+                                           &#x27;key, e.g. `&quot;1&quot;` or `&quot;-1&quot;`.&#x27;,
+                            &#x27;type&#x27;: &#x27;string&#x27;,
+                            &#x27;pattern&#x27;: &#x27;^-?[0-9]+(\\.[0-9]+)?$&#x27;},
+               &#x27;xySectionOptions&#x27;: {&#x27;description&#x27;: &#x27;Section-only options. &#x27;
                                                    &#x27;Every member is &#x27;
                                                    &#x27;optional.&#x27;,
-                                    &#x27;properties&#x27;: {&#x27;boundary&#x27;: {&#x27;description&#x27;: &#x27;Ordered &#x27;
+                                    &#x27;type&#x27;: &#x27;object&#x27;,
+                                    &#x27;additionalProperties&#x27;: False,
+                                    &#x27;properties&#x27;: {&#x27;levelProperty&#x27;: {&#x27;description&#x27;: &#x27;Dot-separated &#x27;
+                                                                                    &#x27;path &#x27;
+                                                                                    &#x27;on &#x27;
+                                                                                    &#x27;each &#x27;
+                                                                                    &#x27;solid &#x27;
+                                                                                    &#x27;giving &#x27;
+                                                                                    &#x27;the &#x27;
+                                                                                    &#x27;floor &#x27;
+                                                                                    &#x27;level &#x27;
+                                                                                    &#x27;number(s) &#x27;
+                                                                                    &#x27;it &#x27;
+                                                                                    &#x27;is &#x27;
+                                                                                    &#x27;on &#x27;
+                                                                                    &#x27;— &#x27;
+                                                                                    &#x27;a &#x27;
+                                                                                    &#x27;number &#x27;
+                                                                                    &#x27;or &#x27;
+                                                                                    &#x27;an &#x27;
+                                                                                    &#x27;array &#x27;
+                                                                                    &#x27;of &#x27;
+                                                                                    &#x27;numbers.\n&#x27;
+                                                                                    &#x27;Default &#x27;
+                                                                                    &#x27;`properties.floors`.\n&#x27;,
+                                                                     &#x27;type&#x27;: &#x27;string&#x27;,
+                                                                     &#x27;minLength&#x27;: 1},
+                                                   &#x27;levelLabels&#x27;: {&#x27;description&#x27;: &#x27;Tab &#x27;
+                                                                                  &#x27;label &#x27;
+                                                                                  &#x27;per &#x27;
+                                                                                  &#x27;level, &#x27;
+                                                                                  &#x27;e.g. &#x27;
+                                                                                  &#x27;`{ &#x27;
+                                                                                  &#x27;&quot;1&quot;: &#x27;
+                                                                                  &#x27;&quot;Ground &#x27;
+                                                                                  &#x27;floor&quot; &#x27;
+                                                                                  &#x27;}`. &#x27;
+                                                                                  &#x27;Default &#x27;
+                                                                                  &#x27;`Level &#x27;
+                                                                                  &#x27;&lt;n&gt;`.&#x27;,
+                                                                   &#x27;type&#x27;: &#x27;object&#x27;,
+                                                                   &#x27;propertyNames&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/levelKey&#x27;},
+                                                                   &#x27;additionalProperties&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                                                            &#x27;minLength&#x27;: 1}},
+                                                   &#x27;sectionZ&#x27;: {&#x27;description&#x27;: &#x27;Section &#x27;
+                                                                               &#x27;height &#x27;
+                                                                               &#x27;in &#x27;
+                                                                               &#x27;metres &#x27;
+                                                                               &#x27;per &#x27;
+                                                                               &#x27;level, &#x27;
+                                                                               &#x27;on &#x27;
+                                                                               &#x27;the &#x27;
+                                                                               &quot;document&#x27;s &quot;
+                                                                               &#x27;vertical &#x27;
+                                                                               &#x27;datum.\n&#x27;
+                                                                               &#x27;Default: &#x27;
+                                                                               &#x27;the &#x27;
+                                                                               &#x27;mid-height &#x27;
+                                                                               &#x27;of &#x27;
+                                                                               &#x27;the &#x27;
+                                                                               &#x27;solids &#x27;
+                                                                               &#x27;listed &#x27;
+                                                                               &#x27;on &#x27;
+                                                                               &#x27;that &#x27;
+                                                                               &#x27;level &#x27;
+                                                                               &#x27;alone.\n&#x27;,
+                                                                &#x27;type&#x27;: &#x27;object&#x27;,
+                                                                &#x27;propertyNames&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/levelKey&#x27;},
+                                                                &#x27;additionalProperties&#x27;: {&#x27;type&#x27;: &#x27;number&#x27;}},
+                                                   &#x27;showContext&#x27;: {&#x27;description&#x27;: &#x27;Whether &#x27;
+                                                                                  &#x27;lower &#x27;
+                                                                                  &#x27;floors &#x27;
+                                                                                  &#x27;are &#x27;
+                                                                                  &#x27;drawn, &#x27;
+                                                                                  &#x27;faded, &#x27;
+                                                                                  &#x27;under &#x27;
+                                                                                  &#x27;each &#x27;
+                                                                                  &#x27;section &#x27;
+                                                                                  &#x27;when &#x27;
+                                                                                  &#x27;the &#x27;
+                                                                                  &#x27;view &#x27;
+                                                                                  &#x27;opens. &#x27;
+                                                                                  &#x27;Default &#x27;
+                                                                                  &#x27;false.&#x27;,
+                                                                   &#x27;type&#x27;: &#x27;boolean&#x27;},
+                                                   &#x27;padding&#x27;: {&#x27;description&#x27;: &#x27;Metres &#x27;
+                                                                              &#x27;of &#x27;
+                                                                              &#x27;margin &#x27;
+                                                                              &#x27;around &#x27;
+                                                                              &#x27;the &#x27;
+                                                                              &#x27;drawing. &#x27;
+                                                                              &#x27;Default &#x27;
+                                                                              &#x27;2.&#x27;,
+                                                               &#x27;type&#x27;: &#x27;number&#x27;,
+                                                               &#x27;minimum&#x27;: 0},
+                                                   &#x27;grid&#x27;: {&#x27;description&#x27;: &#x27;`true` &#x27;
+                                                                           &#x27;(default, &#x27;
+                                                                           &#x27;automatic &#x27;
+                                                                           &#x27;spacing), &#x27;
+                                                                           &#x27;`false` &#x27;
+                                                                           &#x27;(no &#x27;
+                                                                           &#x27;grid), &#x27;
+                                                                           &#x27;or &#x27;
+                                                                           &#x27;a &#x27;
+                                                                           &#x27;spacing &#x27;
+                                                                           &#x27;in &#x27;
+                                                                           &#x27;metres.&#x27;,
+                                                            &#x27;oneOf&#x27;: [{&#x27;type&#x27;: &#x27;boolean&#x27;},
+                                                                      {&#x27;type&#x27;: &#x27;number&#x27;,
+                                                                       &#x27;exclusiveMinimum&#x27;: 0}]},
+                                                   &#x27;boundary&#x27;: {&#x27;description&#x27;: &#x27;Ordered &#x27;
                                                                                &#x27;choices &#x27;
                                                                                &#x27;for &#x27;
                                                                                &#x27;the &#x27;
@@ -967,8 +1109,8 @@ Failed validating &#x27;additionalProperties&#x27; in schema:
                                                                                &#x27;draws &#x27;
                                                                                &#x27;no &#x27;
                                                                                &#x27;boundary.\n&#x27;,
-                                                                &#x27;items&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/boundaryEntry&#x27;},
-                                                                &#x27;type&#x27;: &#x27;array&#x27;},
+                                                                &#x27;type&#x27;: &#x27;array&#x27;,
+                                                                &#x27;items&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/boundaryEntry&#x27;}},
                                                    &#x27;exclude&#x27;: {&#x27;description&#x27;: &#x27;Solids &#x27;
                                                                               &#x27;never &#x27;
                                                                               &#x27;sectioned: &#x27;
@@ -999,173 +1141,73 @@ Failed validating &#x27;additionalProperties&#x27; in schema:
                                                                               &#x27;`[]` &#x27;
                                                                               &#x27;excludes &#x27;
                                                                               &#x27;nothing.\n&#x27;,
-                                                               &#x27;items&#x27;: {&#x27;additionalProperties&#x27;: False,
-                                                                         &#x27;properties&#x27;: {&#x27;property&#x27;: {&#x27;minLength&#x27;: 1,
-                                                                                                     &#x27;type&#x27;: &#x27;string&#x27;},
-                                                                                        &#x27;source&#x27;: {&#x27;minLength&#x27;: 1,
-                                                                                                   &#x27;type&#x27;: &#x27;string&#x27;}},
+                                                               &#x27;type&#x27;: &#x27;array&#x27;,
+                                                               &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;object&#x27;,
+                                                                         &#x27;additionalProperties&#x27;: False,
                                                                          &#x27;required&#x27;: [&#x27;source&#x27;,
                                                                                       &#x27;property&#x27;],
-                                                                         &#x27;type&#x27;: &#x27;object&#x27;},
-                                                               &#x27;type&#x27;: &#x27;array&#x27;},
-                                                   &#x27;grid&#x27;: {&#x27;description&#x27;: &#x27;`true` &#x27;
-                                                                           &#x27;(default, &#x27;
-                                                                           &#x27;automatic &#x27;
-                                                                           &#x27;spacing), &#x27;
-                                                                           &#x27;`false` &#x27;
-                                                                           &#x27;(no &#x27;
-                                                                           &#x27;grid), &#x27;
-                                                                           &#x27;or &#x27;
-                                                                           &#x27;a &#x27;
-                                                                           &#x27;spacing &#x27;
-                                                                           &#x27;in &#x27;
-                                                                           &#x27;metres.&#x27;,
-                                                            &#x27;oneOf&#x27;: [{&#x27;type&#x27;: &#x27;boolean&#x27;},
-                                                                      {&#x27;exclusiveMinimum&#x27;: 0,
-                                                                       &#x27;type&#x27;: &#x27;number&#x27;}]},
-                                                   &#x27;levelLabels&#x27;: {&#x27;additionalProperties&#x27;: {&#x27;minLength&#x27;: 1,
-                                                                                            &#x27;type&#x27;: &#x27;string&#x27;},
-                                                                   &#x27;description&#x27;: &#x27;Tab &#x27;
-                                                                                  &#x27;label &#x27;
-                                                                                  &#x27;per &#x27;
-                                                                                  &#x27;level, &#x27;
-                                                                                  &#x27;e.g. &#x27;
-                                                                                  &#x27;`{ &#x27;
-                                                                                  &#x27;&quot;1&quot;: &#x27;
-                                                                                  &#x27;&quot;Ground &#x27;
-                                                                                  &#x27;floor&quot; &#x27;
-                                                                                  &#x27;}`. &#x27;
-                                                                                  &#x27;Default &#x27;
-                                                                                  &#x27;`Level &#x27;
-                                                                                  &#x27;&lt;n&gt;`.&#x27;,
-                                                                   &#x27;propertyNames&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/levelKey&#x27;},
-                                                                   &#x27;type&#x27;: &#x27;object&#x27;},
-                                                   &#x27;levelProperty&#x27;: {&#x27;description&#x27;: &#x27;Dot-separated &#x27;
-                                                                                    &#x27;path &#x27;
-                                                                                    &#x27;on &#x27;
-                                                                                    &#x27;each &#x27;
-                                                                                    &#x27;solid &#x27;
-                                                                                    &#x27;giving &#x27;
-                                                                                    &#x27;the &#x27;
-                                                                                    &#x27;floor &#x27;
-                                                                                    &#x27;level &#x27;
-                                                                                    &#x27;number(s) &#x27;
-                                                                                    &#x27;it &#x27;
-                                                                                    &#x27;is &#x27;
-                                                                                    &#x27;on &#x27;
-                                                                                    &#x27;— &#x27;
-                                                                                    &#x27;a &#x27;
-                                                                                    &#x27;number &#x27;
-                                                                                    &#x27;or &#x27;
-                                                                                    &#x27;an &#x27;
-                                                                                    &#x27;array &#x27;
-                                                                                    &#x27;of &#x27;
-                                                                                    &#x27;numbers.\n&#x27;
-                                                                                    &#x27;Default &#x27;
-                                                                                    &#x27;`properties.floors`.\n&#x27;,
-                                                                     &#x27;minLength&#x27;: 1,
-                                                                     &#x27;type&#x27;: &#x27;string&#x27;},
-                                                   &#x27;padding&#x27;: {&#x27;description&#x27;: &#x27;Metres &#x27;
-                                                                              &#x27;of &#x27;
-                                                                              &#x27;margin &#x27;
-                                                                              &#x27;around &#x27;
-                                                                              &#x27;the &#x27;
-                                                                              &#x27;drawing. &#x27;
-                                                                              &#x27;Default &#x27;
-                                                                              &#x27;2.&#x27;,
-                                                               &#x27;minimum&#x27;: 0,
-                                                               &#x27;type&#x27;: &#x27;number&#x27;},
-                                                   &#x27;sectionZ&#x27;: {&#x27;additionalProperties&#x27;: {&#x27;type&#x27;: &#x27;number&#x27;},
-                                                                &#x27;description&#x27;: &#x27;Section &#x27;
-                                                                               &#x27;height &#x27;
-                                                                               &#x27;in &#x27;
-                                                                               &#x27;metres &#x27;
-                                                                               &#x27;per &#x27;
-                                                                               &#x27;level, &#x27;
-                                                                               &#x27;on &#x27;
-                                                                               &#x27;the &#x27;
-                                                                               &quot;document&#x27;s &quot;
-                                                                               &#x27;vertical &#x27;
-                                                                               &#x27;datum.\n&#x27;
-                                                                               &#x27;Default: &#x27;
-                                                                               &#x27;the &#x27;
-                                                                               &#x27;mid-height &#x27;
-                                                                               &#x27;of &#x27;
-                                                                               &#x27;the &#x27;
-                                                                               &#x27;solids &#x27;
-                                                                               &#x27;listed &#x27;
-                                                                               &#x27;on &#x27;
-                                                                               &#x27;that &#x27;
-                                                                               &#x27;level &#x27;
-                                                                               &#x27;alone.\n&#x27;,
-                                                                &#x27;propertyNames&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/levelKey&#x27;},
-                                                                &#x27;type&#x27;: &#x27;object&#x27;},
-                                                   &#x27;showContext&#x27;: {&#x27;description&#x27;: &#x27;Whether &#x27;
-                                                                                  &#x27;lower &#x27;
-                                                                                  &#x27;floors &#x27;
-                                                                                  &#x27;are &#x27;
-                                                                                  &#x27;drawn, &#x27;
-                                                                                  &#x27;faded, &#x27;
-                                                                                  &#x27;under &#x27;
-                                                                                  &#x27;each &#x27;
-                                                                                  &#x27;section &#x27;
-                                                                                  &#x27;when &#x27;
-                                                                                  &#x27;the &#x27;
-                                                                                  &#x27;view &#x27;
-                                                                                  &#x27;opens. &#x27;
-                                                                                  &#x27;Default &#x27;
-                                                                                  &#x27;false.&#x27;,
-                                                                   &#x27;type&#x27;: &#x27;boolean&#x27;}},
-                                    &#x27;type&#x27;: &#x27;object&#x27;}},
-     &#x27;$schema&#x27;: &#x27;https://json-schema.org/draft/2020-12/schema&#x27;,
-     &#x27;additionalProperties&#x27;: False,
-     &#x27;description&#x27;: &#x27;Per-block configuration for the XYSectionPlugin, the &#x27;
-                    &#x27;bblocks-viewer &quot;XY Section&quot; view of topo-feature &#x27;
-                    &#x27;documents (one horizontal section per floor level).\n&#x27;
-                    &#x27;A block declares it as a `resources` entry in its &#x27;
-                    &#x27;`bblock.json` with the role &#x27;
-                    &#x27;`https://github.com/ogcincubator/bblocks-xy-section-viewer/role/viewer-config`.\n&#x27;
-                    &#x27;\n&#x27;
-                    &#x27;`rules`, `defaults` and `kindOrder` are the &#x27;
-                    &#x27;rule-engine configuration shared with the Three.js &#x27;
-                    &#x27;TopoFeaturePlugin and the Cesium globe view, so a &#x27;
-                    &#x27;configuration written for either validates here; &#x27;
-                    &#x27;`xySection` holds the section-only options.\n&#x27;
-                    &#x27;Every member is optional: an omitted `rules` keeps &#x27;
-                    &quot;the plugin&#x27;s built-in rules (solids and open shells &quot;
-                    &#x27;sectioned, no parcels).\n&#x27;,
-     &#x27;properties&#x27;: {&#x27;defaults&#x27;: {&#x27;additionalProperties&#x27;: False,
-                                 &#x27;description&#x27;: &#x27;Defaults merged under &#x27;
-                                                &#x27;every rule; `style` is &#x27;
-                                                &#x27;merged key by key.&#x27;,
-                                 &#x27;properties&#x27;: {&#x27;elevation&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/elevation&#x27;},
-                                                &#x27;style&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/style&#x27;}},
-                                 &#x27;type&#x27;: &#x27;object&#x27;},
-                    &#x27;kindOrder&#x27;: {&#x27;description&#x27;: &#x27;Preferred order of &#x27;
-                                                 &#x27;kinds, for viewers that &#x27;
-                                                 &#x27;list them.&#x27;,
-                                  &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;},
-                                  &#x27;type&#x27;: &#x27;array&#x27;},
-                    &#x27;rules&#x27;: {&#x27;description&#x27;: &#x27;Ordered rules.\n&#x27;
-                                             &#x27;For each feature, the first &#x27;
-                                             &#x27;rule whose `source` is the &#x27;
-                                             &#x27;collection it came from and &#x27;
-                                             &#x27;whose `match` (if any) &#x27;
-                                             &#x27;applies decides how it is &#x27;
-                                             &#x27;drawn; a feature no rule &#x27;
-                                             &#x27;claims is not drawn.\n&#x27;
-                                             &#x27;A non-empty list replaces &#x27;
-                                             &#x27;the built-in rules &#x27;
-                                             &#x27;entirely.\n&#x27;,
-                              &#x27;items&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/rule&#x27;},
-                              &#x27;type&#x27;: &#x27;array&#x27;},
-                    &#x27;xySection&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/xySectionOptions&#x27;}},
-     &#x27;title&#x27;: &#x27;XY section viewer configuration&#x27;,
-     &#x27;type&#x27;: &#x27;object&#x27;,
-     &#x27;x-bblocks-metadata&#x27;: {&#x27;dateOfLastChange&#x27;: &#x27;2026-09-30&#x27;,
-                            &#x27;itemIdentifier&#x27;: &#x27;ogc.bbr.xysection.xySectionViewerConfig&#x27;,
+                                                                         &#x27;properties&#x27;: {&#x27;source&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                                                                   &#x27;minLength&#x27;: 1},
+                                                                                        &#x27;property&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                                                                     &#x27;minLength&#x27;: 1}}}}}},
+               &#x27;boundaryEntry&#x27;: {&#x27;type&#x27;: &#x27;object&#x27;,
+                                 &#x27;additionalProperties&#x27;: False,
+                                 &#x27;properties&#x27;: {&#x27;source&#x27;: {&#x27;description&#x27;: &#x27;Collection &#x27;
+                                                                          &#x27;to &#x27;
+                                                                          &#x27;choose &#x27;
+                                                                          &#x27;from. &#x27;
+                                                                          &#x27;Default &#x27;
+                                                                          &#x27;`parcels`.&#x27;,
+                                                           &#x27;type&#x27;: &#x27;string&#x27;,
+                                                           &#x27;minLength&#x27;: 1},
+                                                &#x27;match&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/match&#x27;},
+                                                &#x27;follow&#x27;: {&#x27;description&#x27;: &#x27;Instead &#x27;
+                                                                          &#x27;of &#x27;
+                                                                          &#x27;drawing &#x27;
+                                                                          &#x27;the &#x27;
+                                                                          &#x27;matched &#x27;
+                                                                          &#x27;feature, &#x27;
+                                                                          &#x27;follow &#x27;
+                                                                          &#x27;its &#x27;
+                                                                          &#x27;`topology.relationships` &#x27;
+                                                                          &#x27;entry &#x27;
+                                                                          &#x27;with &#x27;
+                                                                          &#x27;this &#x27;
+                                                                          &#x27;`role` &#x27;
+                                                                          &#x27;to &#x27;
+                                                                          &#x27;the &#x27;
+                                                                          &#x27;feature &#x27;
+                                                                          &#x27;its &#x27;
+                                                                          &#x27;`href` &#x27;
+                                                                          &#x27;names &#x27;
+                                                                          &#x27;(in &#x27;
+                                                                          &#x27;`source`, &#x27;
+                                                                          &#x27;default &#x27;
+                                                                          &#x27;the &#x27;
+                                                                          &#x27;same &#x27;
+                                                                          &#x27;collection), &#x27;
+                                                                          &#x27;e.g. &#x27;
+                                                                          &#x27;from &#x27;
+                                                                          &#x27;a &#x27;
+                                                                          &#x27;strata &#x27;
+                                                                          &#x27;scheme &#x27;
+                                                                          &#x27;to &#x27;
+                                                                          &#x27;its &#x27;
+                                                                          &#x27;containing &#x27;
+                                                                          &#x27;primary &#x27;
+                                                                          &#x27;parcel.\n&#x27;,
+                                                           &#x27;type&#x27;: &#x27;object&#x27;,
+                                                           &#x27;additionalProperties&#x27;: False,
+                                                           &#x27;required&#x27;: [&#x27;role&#x27;],
+                                                           &#x27;properties&#x27;: {&#x27;role&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                                                   &#x27;minLength&#x27;: 1},
+                                                                          &#x27;source&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                                                     &#x27;minLength&#x27;: 1}}}}}},
+     &#x27;x-bblocks-metadata&#x27;: {&#x27;itemIdentifier&#x27;: &#x27;ogc.bbr.xysection.xySectionViewerConfig&#x27;,
                             &#x27;register&#x27;: &#x27;https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/register.json&#x27;,
-                            &#x27;version&#x27;: &#x27;0.1&#x27;}}
+                            &#x27;version&#x27;: &#x27;0.1&#x27;,
+                            &#x27;dateOfLastChange&#x27;: &#x27;2026-12-01&#x27;},
+     &#x27;$id&#x27;: &#x27;file:///github/workspace/build/annotated/bbr/xysection/xySectionViewerConfig/schema.yaml&#x27;}
 
 On instance:
     {&#x27;ruls&#x27;: []}</div>
@@ -1196,20 +1238,68 @@ On instance:
                                                                     <div class="font-monospace subsection-title mt-2">General</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-files ">Using unknown-option-fail.json from test resources</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-json_schema text-danger">ValidationError: Additional properties are not allowed (&#x27;colour&#x27; was unexpected)
 
 Failed validating &#x27;additionalProperties&#x27; in schema[&#x27;properties&#x27;][&#x27;xySection&#x27;]:
-    {&#x27;additionalProperties&#x27;: False,
-     &#x27;description&#x27;: &#x27;Section-only options. Every member is optional.&#x27;,
-     &#x27;properties&#x27;: {&#x27;boundary&#x27;: {&#x27;description&#x27;: &#x27;Ordered choices for the &#x27;
+    {&#x27;description&#x27;: &#x27;Section-only options. Every member is optional.&#x27;,
+     &#x27;type&#x27;: &#x27;object&#x27;,
+     &#x27;additionalProperties&#x27;: False,
+     &#x27;properties&#x27;: {&#x27;levelProperty&#x27;: {&#x27;description&#x27;: &#x27;Dot-separated path &#x27;
+                                                     &#x27;on each solid giving &#x27;
+                                                     &#x27;the floor level &#x27;
+                                                     &#x27;number(s) it is on — &#x27;
+                                                     &#x27;a number or an array &#x27;
+                                                     &#x27;of numbers.\n&#x27;
+                                                     &#x27;Default &#x27;
+                                                     &#x27;`properties.floors`.\n&#x27;,
+                                      &#x27;type&#x27;: &#x27;string&#x27;,
+                                      &#x27;minLength&#x27;: 1},
+                    &#x27;levelLabels&#x27;: {&#x27;description&#x27;: &#x27;Tab label per level, &#x27;
+                                                   &#x27;e.g. `{ &quot;1&quot;: &quot;Ground &#x27;
+                                                   &#x27;floor&quot; }`. Default &#x27;
+                                                   &#x27;`Level &lt;n&gt;`.&#x27;,
+                                    &#x27;type&#x27;: &#x27;object&#x27;,
+                                    &#x27;propertyNames&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/levelKey&#x27;},
+                                    &#x27;additionalProperties&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                             &#x27;minLength&#x27;: 1}},
+                    &#x27;sectionZ&#x27;: {&#x27;description&#x27;: &#x27;Section height in metres &#x27;
+                                                &#x27;per level, on the &#x27;
+                                                &quot;document&#x27;s vertical &quot;
+                                                &#x27;datum.\n&#x27;
+                                                &#x27;Default: the mid-height &#x27;
+                                                &#x27;of the solids listed on &#x27;
+                                                &#x27;that level alone.\n&#x27;,
+                                 &#x27;type&#x27;: &#x27;object&#x27;,
+                                 &#x27;propertyNames&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/levelKey&#x27;},
+                                 &#x27;additionalProperties&#x27;: {&#x27;type&#x27;: &#x27;number&#x27;}},
+                    &#x27;showContext&#x27;: {&#x27;description&#x27;: &#x27;Whether lower floors &#x27;
+                                                   &#x27;are drawn, faded, &#x27;
+                                                   &#x27;under each section &#x27;
+                                                   &#x27;when the view opens. &#x27;
+                                                   &#x27;Default false.&#x27;,
+                                    &#x27;type&#x27;: &#x27;boolean&#x27;},
+                    &#x27;padding&#x27;: {&#x27;description&#x27;: &#x27;Metres of margin around &#x27;
+                                               &#x27;the drawing. Default 2.&#x27;,
+                                &#x27;type&#x27;: &#x27;number&#x27;,
+                                &#x27;minimum&#x27;: 0},
+                    &#x27;grid&#x27;: {&#x27;description&#x27;: &#x27;`true` (default, automatic &#x27;
+                                            &#x27;spacing), `false` (no grid), &#x27;
+                                            &#x27;or a spacing in metres.&#x27;,
+                             &#x27;oneOf&#x27;: [{&#x27;type&#x27;: &#x27;boolean&#x27;},
+                                       {&#x27;type&#x27;: &#x27;number&#x27;,
+                                        &#x27;exclusiveMinimum&#x27;: 0}]},
+                    &#x27;boundary&#x27;: {&#x27;description&#x27;: &#x27;Ordered choices for the &#x27;
                                                 &#x27;one boundary parcel drawn &#x27;
                                                 &#x27;on every floor; the first &#x27;
                                                 &#x27;entry that yields an &#x27;
@@ -1218,8 +1308,8 @@ Failed validating &#x27;additionalProperties&#x27; in schema[&#x27;properties&#x
                                                 &#x27;&quot;parcels&quot; }]` (the first &#x27;
                                                 &#x27;parcel with an outline); &#x27;
                                                 &#x27;`[]` draws no boundary.\n&#x27;,
-                                 &#x27;items&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/boundaryEntry&#x27;},
-                                 &#x27;type&#x27;: &#x27;array&#x27;},
+                                 &#x27;type&#x27;: &#x27;array&#x27;,
+                                 &#x27;items&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/boundaryEntry&#x27;}},
                     &#x27;exclude&#x27;: {&#x27;description&#x27;: &#x27;Solids never sectioned: &#x27;
                                                &#x27;every feature of `source` &#x27;
                                                &#x27;excludes the solid(s) &#x27;
@@ -1230,60 +1320,15 @@ Failed validating &#x27;additionalProperties&#x27; in schema[&#x27;properties&#x
                                                &#x27;item (walls, slabs, &#x27;
                                                &#x27;ceilings); `[]` excludes &#x27;
                                                &#x27;nothing.\n&#x27;,
-                                &#x27;items&#x27;: {&#x27;additionalProperties&#x27;: False,
-                                          &#x27;properties&#x27;: {&#x27;property&#x27;: {&#x27;minLength&#x27;: 1,
-                                                                      &#x27;type&#x27;: &#x27;string&#x27;},
-                                                         &#x27;source&#x27;: {&#x27;minLength&#x27;: 1,
-                                                                    &#x27;type&#x27;: &#x27;string&#x27;}},
+                                &#x27;type&#x27;: &#x27;array&#x27;,
+                                &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;object&#x27;,
+                                          &#x27;additionalProperties&#x27;: False,
                                           &#x27;required&#x27;: [&#x27;source&#x27;,
                                                        &#x27;property&#x27;],
-                                          &#x27;type&#x27;: &#x27;object&#x27;},
-                                &#x27;type&#x27;: &#x27;array&#x27;},
-                    &#x27;grid&#x27;: {&#x27;description&#x27;: &#x27;`true` (default, automatic &#x27;
-                                            &#x27;spacing), `false` (no grid), &#x27;
-                                            &#x27;or a spacing in metres.&#x27;,
-                             &#x27;oneOf&#x27;: [{&#x27;type&#x27;: &#x27;boolean&#x27;},
-                                       {&#x27;exclusiveMinimum&#x27;: 0,
-                                        &#x27;type&#x27;: &#x27;number&#x27;}]},
-                    &#x27;levelLabels&#x27;: {&#x27;additionalProperties&#x27;: {&#x27;minLength&#x27;: 1,
-                                                             &#x27;type&#x27;: &#x27;string&#x27;},
-                                    &#x27;description&#x27;: &#x27;Tab label per level, &#x27;
-                                                   &#x27;e.g. `{ &quot;1&quot;: &quot;Ground &#x27;
-                                                   &#x27;floor&quot; }`. Default &#x27;
-                                                   &#x27;`Level &lt;n&gt;`.&#x27;,
-                                    &#x27;propertyNames&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/levelKey&#x27;},
-                                    &#x27;type&#x27;: &#x27;object&#x27;},
-                    &#x27;levelProperty&#x27;: {&#x27;description&#x27;: &#x27;Dot-separated path &#x27;
-                                                     &#x27;on each solid giving &#x27;
-                                                     &#x27;the floor level &#x27;
-                                                     &#x27;number(s) it is on — &#x27;
-                                                     &#x27;a number or an array &#x27;
-                                                     &#x27;of numbers.\n&#x27;
-                                                     &#x27;Default &#x27;
-                                                     &#x27;`properties.floors`.\n&#x27;,
-                                      &#x27;minLength&#x27;: 1,
-                                      &#x27;type&#x27;: &#x27;string&#x27;},
-                    &#x27;padding&#x27;: {&#x27;description&#x27;: &#x27;Metres of margin around &#x27;
-                                               &#x27;the drawing. Default 2.&#x27;,
-                                &#x27;minimum&#x27;: 0,
-                                &#x27;type&#x27;: &#x27;number&#x27;},
-                    &#x27;sectionZ&#x27;: {&#x27;additionalProperties&#x27;: {&#x27;type&#x27;: &#x27;number&#x27;},
-                                 &#x27;description&#x27;: &#x27;Section height in metres &#x27;
-                                                &#x27;per level, on the &#x27;
-                                                &quot;document&#x27;s vertical &quot;
-                                                &#x27;datum.\n&#x27;
-                                                &#x27;Default: the mid-height &#x27;
-                                                &#x27;of the solids listed on &#x27;
-                                                &#x27;that level alone.\n&#x27;,
-                                 &#x27;propertyNames&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/levelKey&#x27;},
-                                 &#x27;type&#x27;: &#x27;object&#x27;},
-                    &#x27;showContext&#x27;: {&#x27;description&#x27;: &#x27;Whether lower floors &#x27;
-                                                   &#x27;are drawn, faded, &#x27;
-                                                   &#x27;under each section &#x27;
-                                                   &#x27;when the view opens. &#x27;
-                                                   &#x27;Default false.&#x27;,
-                                    &#x27;type&#x27;: &#x27;boolean&#x27;}},
-     &#x27;type&#x27;: &#x27;object&#x27;}
+                                          &#x27;properties&#x27;: {&#x27;source&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                                    &#x27;minLength&#x27;: 1},
+                                                         &#x27;property&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                                      &#x27;minLength&#x27;: 1}}}}}}
 
 On instance[&#x27;xySection&#x27;]:
     {&#x27;colour&#x27;: &#x27;red&#x27;}</div>
@@ -1314,18 +1359,21 @@ On instance[&#x27;xySection&#x27;]:
                                                                     <div class="font-monospace subsection-title mt-2">General</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-files ">Using zero-grid-fail.json from test resources</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-json_schema text-danger">ValidationError: 0 is less than or equal to the minimum of 0
 
 Failed validating &#x27;exclusiveMinimum&#x27; in schema[1]:
-    {&#x27;exclusiveMinimum&#x27;: 0, &#x27;type&#x27;: &#x27;number&#x27;}
+    {&#x27;type&#x27;: &#x27;number&#x27;, &#x27;exclusiveMinimum&#x27;: 0}
 
 On instance:
     0</div>
@@ -1355,9 +1403,11 @@ On instance:
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-files ">Using ../xySectionViewerDemo/builtStrata/viewer-config.json from examples</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
                                                     </div>
@@ -1386,9 +1436,11 @@ On instance:
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-files ">Using ../xySectionViewerDemo/fourUnit/viewer-config.json from examples</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
                                                     </div>
@@ -1417,9 +1469,11 @@ On instance:
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-files ">Using examples/level-options.json from examples</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
                                                     </div>
@@ -1448,9 +1502,11 @@ On instance:
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-files ">Using examples/no-exclusions.json from examples</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
                                                     </div>
@@ -1504,9 +1560,11 @@ On instance:
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-files ">Using ../../../harness/fixtures/built-strata-example-1.json from examples</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
                                                     </div>
@@ -1560,9 +1618,11 @@ On instance:
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
                                                                     
+                                                                    
                                                                     <div class="font-monospace entry-message section-files ">Using ../../../harness/fixtures/4-unit-up-down-with-parcel.json from examples</div>
                                                                     <div class="font-monospace subsection-title mt-2">JSON Schema</div>
                                                                 
+                                                                    
                                                                     
                                                                     <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
                                                     </div>

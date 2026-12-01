@@ -2,8 +2,8 @@
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix ns1: <http://www.w3.org/ns/oa#> .
-@prefix ns2: <http://www.iana.org/assignments/> .
+@prefix ns1: <http://www.iana.org/assignments/> .
+@prefix ns2: <http://www.w3.org/ns/oa#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prof: <http://www.w3.org/ns/dx/prof/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -20,14 +20,14 @@
     rdfs:label "XY Section demo: built strata" ;
     dct:abstract "A Western Australian built-strata survey (strata plan SP83687) as a topo-feature document — two floors of units and courtyards with walls, slabs and ceiling as occupation features — shown as one plan section per floor with WA level names and the former-tenure lot as the boundary."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
     dct:created "2026-09-30T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "application/json" ;
-            rdfs:isDefinedBy <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/generateddocs/json-full/bbr/xysection/xySectionViewerDemo/builtStrata/index.json> ],
-        [ dct:format "text/html" ;
+    dct:description [ dct:format "text/html" ;
             rdfs:isDefinedBy <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/bblock/ogc.bbr.xysection.xySectionViewerDemo.builtStrata> ],
         [ dct:format "text/markdown" ;
-            rdfs:isDefinedBy <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/generateddocs/markdown/bbr/xysection/xySectionViewerDemo/builtStrata/index.md> ] ;
+            rdfs:isDefinedBy <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/generateddocs/markdown/bbr/xysection/xySectionViewerDemo/builtStrata/index.md> ],
+        [ dct:format "application/json" ;
+            rdfs:isDefinedBy <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/generateddocs/json-full/bbr/xysection/xySectionViewerDemo/builtStrata/index.json> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2026-11-03"^^xsd:date ;
+    dct:modified "2026-10-01"^^xsd:date ;
     rdfs:seeAlso <bblocks://ogc.bbr.xysection.xySectionViewerConfig> ;
     skos:inScheme <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/> ;
     skos:prefLabel "XY Section demo: built strata" ;
@@ -40,16 +40,16 @@
         "viewer",
         "xy-section" ;
     prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/json" ;
-            prof:hasArtifact <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/annotated/bbr/xysection/xySectionViewerDemo/builtStrata/schema.json> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
             dct:format "application/yaml" ;
             prof:hasArtifact <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/annotated/bbr/xysection/xySectionViewerDemo/builtStrata/schema.yaml> ;
             prof:hasRole role:schema ],
         [ dct:format "application/json" ;
             prof:hasArtifact <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/_sources/xySectionViewerDemo/builtStrata/viewer-config.json> ;
-            prof:hasRole <https://github.com/ogcincubator/bblocks-xy-section-viewer/role/viewer-config> ] ;
+            prof:hasRole <https://github.com/ogcincubator/bblocks-xy-section-viewer/role/viewer-config> ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/annotated/bbr/xysection/xySectionViewerDemo/builtStrata/schema.json> ;
+            prof:hasRole role:schema ] ;
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
     bblocks:validationPassed true .
 
@@ -60,14 +60,14 @@
     rdfs:label "XY Section demo: four units with a stairwell" ;
     dct:abstract "A small test survey — four units on two floors with a stairwell spanning both, inside a lot parcel — shown as one plan section per floor, with rules that single out the stairwell and draw the lot as an outline."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
     dct:created "2026-09-30T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "text/html" ;
-            rdfs:isDefinedBy <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/bblock/ogc.bbr.xysection.xySectionViewerDemo.fourUnit> ],
-        [ dct:format "application/json" ;
+    dct:description [ dct:format "application/json" ;
             rdfs:isDefinedBy <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/generateddocs/json-full/bbr/xysection/xySectionViewerDemo/fourUnit/index.json> ],
+        [ dct:format "text/html" ;
+            rdfs:isDefinedBy <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/bblock/ogc.bbr.xysection.xySectionViewerDemo.fourUnit> ],
         [ dct:format "text/markdown" ;
             rdfs:isDefinedBy <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/generateddocs/markdown/bbr/xysection/xySectionViewerDemo/fourUnit/index.md> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2026-11-03"^^xsd:date ;
+    dct:modified "2026-10-01"^^xsd:date ;
     rdfs:seeAlso <bblocks://ogc.bbr.xysection.xySectionViewerConfig> ;
     skos:inScheme <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/> ;
     skos:prefLabel "XY Section demo: four units with a stairwell" ;
@@ -77,34 +77,34 @@
         "topo-feature",
         "viewer",
         "xy-section" ;
-    prof:hasResource [ dct:format "application/json" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/annotated/bbr/xysection/xySectionViewerDemo/fourUnit/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:format "application/json" ;
             prof:hasArtifact <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/_sources/xySectionViewerDemo/fourUnit/viewer-config.json> ;
             prof:hasRole <https://github.com/ogcincubator/bblocks-xy-section-viewer/role/viewer-config> ],
         [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
             dct:format "application/json" ;
             prof:hasArtifact <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/annotated/bbr/xysection/xySectionViewerDemo/fourUnit/schema.json> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/annotated/bbr/xysection/xySectionViewerDemo/fourUnit/schema.yaml> ;
             prof:hasRole role:schema ] ;
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
     bblocks:validationPassed true .
 
 <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/bblocks.ttl> a prov:Entity ;
     dct:format "text/turtle" ;
-    prov:wasAttributedTo _:Ne2ea554996304dd7a2303c754024a2cb ;
+    prov:wasAttributedTo _:N75d4a3dcdcca41b09ea516933fdbe6a9 ;
     prov:wasGeneratedBy [ a prov:Activity ;
-            prov:endedAtTime "2026-11-03T09:55:15.507306"^^xsd:dateTime ;
-            prov:startedAtTime "2026-11-03T09:55:15.322038"^^xsd:dateTime ;
+            prov:endedAtTime "2026-12-01T10:16:21.727762"^^xsd:dateTime ;
+            prov:startedAtTime "2026-12-01T10:16:21.623490"^^xsd:dateTime ;
             prov:used [ a prov:Entity ;
                     dct:format "application/yaml" ;
                     rdfs:seeAlso <file:///src/ogc/bblocks/register-context.yaml> ],
                 [ a prov:Entity ;
                     dct:format "application/json" ;
-                    dct:hasVersion "git:4864c63cbfed8d048006951510e717f9582deffb" ;
+                    dct:hasVersion "git:d26e17c2bfa889a93780b5cde2a0a6acbf4298da" ;
                     rdfs:seeAlso <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/register.json> ] ;
-            prov:wasAssociatedWith _:Ne2ea554996304dd7a2303c754024a2cb ] .
+            prov:wasAssociatedWith _:N75d4a3dcdcca41b09ea516933fdbe6a9 ] .
 
 <bblocks://ogc.bbr.xysection.xySectionViewerConfig> a skos:Concept,
         dcat:Dataset,
@@ -113,14 +113,14 @@
     rdfs:label "XY section viewer configuration" ;
     dct:abstract "Per-block configuration for the bblocks-viewer XY Section view of topo-feature documents: which features are drawn and how (rules shared with the Three.js and globe views), plus floor levels, section heights, the boundary parcel and excluded solids."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
     dct:created "2026-09-30T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "application/json" ;
-            rdfs:isDefinedBy <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/generateddocs/json-full/bbr/xysection/xySectionViewerConfig/index.json> ],
-        [ dct:format "text/html" ;
+    dct:description [ dct:format "text/html" ;
             rdfs:isDefinedBy <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/bblock/ogc.bbr.xysection.xySectionViewerConfig> ],
         [ dct:format "text/markdown" ;
-            rdfs:isDefinedBy <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/generateddocs/markdown/bbr/xysection/xySectionViewerConfig/index.md> ] ;
+            rdfs:isDefinedBy <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/generateddocs/markdown/bbr/xysection/xySectionViewerConfig/index.md> ],
+        [ dct:format "application/json" ;
+            rdfs:isDefinedBy <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/generateddocs/json-full/bbr/xysection/xySectionViewerConfig/index.json> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2026-11-03"^^xsd:date ;
+    dct:modified "2026-12-01"^^xsd:date ;
     skos:inScheme <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/> ;
     skos:prefLabel "XY section viewer configuration" ;
     skos:topConceptOf <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/> ;
@@ -131,21 +131,21 @@
         "viewer",
         "xy-section" ;
     prof:hasResource [ rdfs:label "Three.js TopoFeaturePlugin (shares the rule configuration)" ;
-            ns1:hasTarget <https://github.com/ogcincubator/bblocks-viewer-topo-feature-plugin> ],
+            ns2:hasTarget <https://github.com/ogcincubator/bblocks-viewer-topo-feature-plugin> ],
+        [ rdfs:label "Cesium globe viewer (shares the rule configuration)" ;
+            ns2:hasTarget <https://github.com/ogcincubator/bblocks-cesium-viewer> ],
+        [ rdfs:label "topo-feature" ;
+            ns2:hasTarget <https://github.com/ogcincubator/topo-feature> ],
         [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
             dct:format "application/yaml" ;
             prof:hasArtifact <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/annotated/bbr/xysection/xySectionViewerConfig/schema.yaml> ;
             prof:hasRole role:schema ],
+        [ rdfs:label "XYSectionPlugin source" ;
+            ns2:hasTarget <https://github.com/andrewhunter2066/bblocks-xy-section-viewer> ],
         [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
             dct:format "application/json" ;
             prof:hasArtifact <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/annotated/bbr/xysection/xySectionViewerConfig/schema.json> ;
-            prof:hasRole role:schema ],
-        [ rdfs:label "Cesium globe viewer (shares the rule configuration)" ;
-            ns1:hasTarget <https://github.com/ogcincubator/bblocks-cesium-viewer> ],
-        [ rdfs:label "XYSectionPlugin source" ;
-            ns1:hasTarget <https://github.com/andrewhunter2066/bblocks-xy-section-viewer> ],
-        [ rdfs:label "topo-feature" ;
-            ns1:hasTarget <https://github.com/ogcincubator/topo-feature> ] ;
+            prof:hasRole role:schema ] ;
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
     bblocks:validationPassed true .
 
@@ -162,7 +162,7 @@ Which features are drawn and how is set by rules shared with the Three.js topolo
 This register declares the plugin itself, so the demo blocks' examples open in the XY Section tab here.
 Source, harness and instructions for adding the plugin to another register: [bblocks-xy-section-viewer](https://github.com/andrewhunter2066/bblocks-xy-section-viewer).
 """^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:modified "2026-11-03T09:55:15.008259"^^xsd:dateTime ;
+    dct:modified "2026-12-01T10:16:21.250671"^^xsd:dateTime ;
     owl:imports <https://opengeospatial.github.io/bblocks/register.json> ;
     skos:hasTopConcept <bblocks://ogc.bbr.xysection.xySectionViewerConfig>,
         <bblocks://ogc.bbr.xysection.xySectionViewerDemo.builtStrata>,
@@ -170,22 +170,22 @@ Source, harness and instructions for adding the plugin to another register: [bbl
     skos:prefLabel "Building Blocks - XY section viewer for topo-feature documents" ;
     prof:hasResource [ rdfs:label "This Building Blocks Register in RDF Turtle format" ;
             dct:type "text/turtle" ;
-            ns2:relation <http://www.iana.org/assignments/relation/self> ;
-            ns1:hasTarget <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/bblocks.ttl> ],
+            ns1:relation <http://www.iana.org/assignments/relation/self> ;
+            ns2:hasTarget <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/bblocks.ttl> ],
         [ rdfs:label "This Building Blocks Register in JSON format" ;
             dct:type "application/json" ;
-            ns2:relation <http://www.iana.org/assignments/relation/self> ;
-            ns1:hasTarget <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/register.json> ],
+            ns1:relation <http://www.iana.org/assignments/relation/self> ;
+            ns2:hasTarget <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/register.json> ],
         [ rdfs:label "This Building Blocks Register in JSON-LD format" ;
             dct:type "application/ld+json" ;
-            ns2:relation <http://www.iana.org/assignments/relation/self> ;
-            ns1:hasTarget <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/bblocks.jsonld> ] ;
+            ns1:relation <http://www.iana.org/assignments/relation/self> ;
+            ns2:hasTarget <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/bblocks.jsonld> ] ;
     foaf:homepage <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/> ;
     bblocks:hasValidationReport <https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/tests/report.html> .
 
-_:Ne2ea554996304dd7a2303c754024a2cb a prov:Agent,
+_:N75d4a3dcdcca41b09ea516933fdbe6a9 a prov:Agent,
         schema:SoftwareApplication ;
     rdfs:label "OGC-NA tools" ;
-    dct:hasVersion "0.5.36" ;
+    dct:hasVersion "0.6.1" ;
     rdfs:seeAlso <https://github.com/opengeospatial/ogc-na-tools> .
 

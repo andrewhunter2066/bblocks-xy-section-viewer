@@ -10,7 +10,7 @@ Per-block configuration for the bblocks-viewer XY Section view of topo-feature d
 ## Description
 
 The **XY Section** view (`XYSectionPlugin`) draws [topo-feature](https://github.com/ogcincubator/topo-feature) documents as horizontal sections — plan views — one per floor level, in a tab of the Building Blocks viewer.
-Each point is placed by its projected `place` coordinates (the document's `horizontalCRS`; heights on its `verticalCRS`), and edges, rings, faces, shells, solids and parcels are assembled from their topology references.
+Each point is placed by its projected `place` coordinates (the document's `horizontalCRS`; heights on its `verticalDatum`), and edges, rings, faces, shells, solids and parcels are assembled from their topology references.
 No coordinates are transformed.
 This block is the JSON Schema for the optional per-block configuration that tunes that view.
 
@@ -485,7 +485,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.bbr.xysection.xySectionViewerConfig
   register: https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-09-30'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

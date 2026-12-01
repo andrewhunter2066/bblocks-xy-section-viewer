@@ -1,5 +1,5 @@
 Validation report for ogc.bbr.xysection.xySectionViewerConfig - XY section viewer configuration
-Generated 2026-11-03T09:55:15.255983+00:00
+Generated 2026-12-01T10:16:21.554843+00:00
 === General ===
 Test was expected to fail and it did.
 === End General ===
@@ -14,11 +14,11 @@ Using exclude-without-property-fail.json from test resources
 ValidationError: 'property' is a required property
 
 Failed validating 'required' in schema['properties']['xySection']['properties']['exclude']['items']:
-    {'additionalProperties': False,
-     'properties': {'property': {'minLength': 1, 'type': 'string'},
-                    'source': {'minLength': 1, 'type': 'string'}},
+    {'type': 'object',
+     'additionalProperties': False,
      'required': ['source', 'property'],
-     'type': 'object'}
+     'properties': {'source': {'type': 'string', 'minLength': 1},
+                    'property': {'type': 'string', 'minLength': 1}}}
 
 On instance['xySection']['exclude'][0]:
     {'source': 'occupationFeatures'}

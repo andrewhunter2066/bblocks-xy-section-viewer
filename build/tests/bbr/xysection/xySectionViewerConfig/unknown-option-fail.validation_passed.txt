@@ -1,5 +1,5 @@
 Validation report for ogc.bbr.xysection.xySectionViewerConfig - XY section viewer configuration
-Generated 2026-11-03T09:55:15.267507+00:00
+Generated 2026-12-01T10:16:21.564753+00:00
 === General ===
 Test was expected to fail and it did.
 === End General ===
@@ -14,9 +14,54 @@ Using unknown-option-fail.json from test resources
 ValidationError: Additional properties are not allowed ('colour' was unexpected)
 
 Failed validating 'additionalProperties' in schema['properties']['xySection']:
-    {'additionalProperties': False,
-     'description': 'Section-only options. Every member is optional.',
-     'properties': {'boundary': {'description': 'Ordered choices for the '
+    {'description': 'Section-only options. Every member is optional.',
+     'type': 'object',
+     'additionalProperties': False,
+     'properties': {'levelProperty': {'description': 'Dot-separated path '
+                                                     'on each solid giving '
+                                                     'the floor level '
+                                                     'number(s) it is on — '
+                                                     'a number or an array '
+                                                     'of numbers.\n'
+                                                     'Default '
+                                                     '`properties.floors`.\n',
+                                      'type': 'string',
+                                      'minLength': 1},
+                    'levelLabels': {'description': 'Tab label per level, '
+                                                   'e.g. `{ "1": "Ground '
+                                                   'floor" }`. Default '
+                                                   '`Level <n>`.',
+                                    'type': 'object',
+                                    'propertyNames': {'$ref': '#/$defs/levelKey'},
+                                    'additionalProperties': {'type': 'string',
+                                                             'minLength': 1}},
+                    'sectionZ': {'description': 'Section height in metres '
+                                                'per level, on the '
+                                                "document's vertical "
+                                                'datum.\n'
+                                                'Default: the mid-height '
+                                                'of the solids listed on '
+                                                'that level alone.\n',
+                                 'type': 'object',
+                                 'propertyNames': {'$ref': '#/$defs/levelKey'},
+                                 'additionalProperties': {'type': 'number'}},
+                    'showContext': {'description': 'Whether lower floors '
+                                                   'are drawn, faded, '
+                                                   'under each section '
+                                                   'when the view opens. '
+                                                   'Default false.',
+                                    'type': 'boolean'},
+                    'padding': {'description': 'Metres of margin around '
+                                               'the drawing. Default 2.',
+                                'type': 'number',
+                                'minimum': 0},
+                    'grid': {'description': '`true` (default, automatic '
+                                            'spacing), `false` (no grid), '
+                                            'or a spacing in metres.',
+                             'oneOf': [{'type': 'boolean'},
+                                       {'type': 'number',
+                                        'exclusiveMinimum': 0}]},
+                    'boundary': {'description': 'Ordered choices for the '
                                                 'one boundary parcel drawn '
                                                 'on every floor; the first '
                                                 'entry that yields an '
@@ -25,8 +70,8 @@ Failed validating 'additionalProperties' in schema['properties']['xySection']:
                                                 '"parcels" }]` (the first '
                                                 'parcel with an outline); '
                                                 '`[]` draws no boundary.\n',
-                                 'items': {'$ref': '#/$defs/boundaryEntry'},
-                                 'type': 'array'},
+                                 'type': 'array',
+                                 'items': {'$ref': '#/$defs/boundaryEntry'}},
                     'exclude': {'description': 'Solids never sectioned: '
                                                'every feature of `source` '
                                                'excludes the solid(s) '
@@ -37,60 +82,15 @@ Failed validating 'additionalProperties' in schema['properties']['xySection']:
                                                'item (walls, slabs, '
                                                'ceilings); `[]` excludes '
                                                'nothing.\n',
-                                'items': {'additionalProperties': False,
-                                          'properties': {'property': {'minLength': 1,
-                                                                      'type': 'string'},
-                                                         'source': {'minLength': 1,
-                                                                    'type': 'string'}},
+                                'type': 'array',
+                                'items': {'type': 'object',
+                                          'additionalProperties': False,
                                           'required': ['source',
                                                        'property'],
-                                          'type': 'object'},
-                                'type': 'array'},
-                    'grid': {'description': '`true` (default, automatic '
-                                            'spacing), `false` (no grid), '
-                                            'or a spacing in metres.',
-                             'oneOf': [{'type': 'boolean'},
-                                       {'exclusiveMinimum': 0,
-                                        'type': 'number'}]},
-                    'levelLabels': {'additionalProperties': {'minLength': 1,
-                                                             'type': 'string'},
-                                    'description': 'Tab label per level, '
-                                                   'e.g. `{ "1": "Ground '
-                                                   'floor" }`. Default '
-                                                   '`Level <n>`.',
-                                    'propertyNames': {'$ref': '#/$defs/levelKey'},
-                                    'type': 'object'},
-                    'levelProperty': {'description': 'Dot-separated path '
-                                                     'on each solid giving '
-                                                     'the floor level '
-                                                     'number(s) it is on — '
-                                                     'a number or an array '
-                                                     'of numbers.\n'
-                                                     'Default '
-                                                     '`properties.floors`.\n',
-                                      'minLength': 1,
-                                      'type': 'string'},
-                    'padding': {'description': 'Metres of margin around '
-                                               'the drawing. Default 2.',
-                                'minimum': 0,
-                                'type': 'number'},
-                    'sectionZ': {'additionalProperties': {'type': 'number'},
-                                 'description': 'Section height in metres '
-                                                'per level, on the '
-                                                "document's vertical "
-                                                'datum.\n'
-                                                'Default: the mid-height '
-                                                'of the solids listed on '
-                                                'that level alone.\n',
-                                 'propertyNames': {'$ref': '#/$defs/levelKey'},
-                                 'type': 'object'},
-                    'showContext': {'description': 'Whether lower floors '
-                                                   'are drawn, faded, '
-                                                   'under each section '
-                                                   'when the view opens. '
-                                                   'Default false.',
-                                    'type': 'boolean'}},
-     'type': 'object'}
+                                          'properties': {'source': {'type': 'string',
+                                                                    'minLength': 1},
+                                                         'property': {'type': 'string',
+                                                                      'minLength': 1}}}}}}
 
 On instance['xySection']:
     {'colour': 'red'}

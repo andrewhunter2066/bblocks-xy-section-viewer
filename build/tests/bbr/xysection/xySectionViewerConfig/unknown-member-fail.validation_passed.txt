@@ -1,5 +1,5 @@
 Validation report for ogc.bbr.xysection.xySectionViewerConfig - XY section viewer configuration
-Generated 2026-11-03T09:55:15.266103+00:00
+Generated 2026-12-01T10:16:21.563544+00:00
 === General ===
 Test was expected to fail and it did.
 === End General ===
@@ -14,106 +14,103 @@ Using unknown-member-fail.json from test resources
 ValidationError: Additional properties are not allowed ('ruls' was unexpected)
 
 Failed validating 'additionalProperties' in schema:
-    {'$defs': {'boundaryEntry': {'additionalProperties': False,
-                                 'properties': {'follow': {'additionalProperties': False,
-                                                           'description': 'Instead '
-                                                                          'of '
-                                                                          'drawing '
-                                                                          'the '
-                                                                          'matched '
-                                                                          'feature, '
-                                                                          'follow '
-                                                                          'its '
-                                                                          '`topology.relationships` '
-                                                                          'entry '
-                                                                          'with '
-                                                                          'this '
-                                                                          '`role` '
-                                                                          'to '
-                                                                          'the '
-                                                                          'feature '
-                                                                          'its '
-                                                                          '`href` '
-                                                                          'names '
-                                                                          '(in '
-                                                                          '`source`, '
-                                                                          'default '
-                                                                          'the '
-                                                                          'same '
-                                                                          'collection), '
-                                                                          'e.g. '
-                                                                          'from '
-                                                                          'a '
-                                                                          'strata '
-                                                                          'scheme '
-                                                                          'to '
-                                                                          'its '
-                                                                          'containing '
-                                                                          'primary '
-                                                                          'parcel.\n',
-                                                           'properties': {'role': {'minLength': 1,
-                                                                                   'type': 'string'},
-                                                                          'source': {'minLength': 1,
-                                                                                     'type': 'string'}},
-                                                           'required': ['role'],
-                                                           'type': 'object'},
-                                                'match': {'$ref': '#/$defs/match'},
-                                                'source': {'description': 'Collection '
-                                                                          'to '
-                                                                          'choose '
-                                                                          'from. '
-                                                                          'Default '
-                                                                          '`parcels`.',
-                                                           'minLength': 1,
-                                                           'type': 'string'}},
-                                 'type': 'object'},
-               'elevation': {'description': 'Used by the 3D and globe '
-                                            'views; ignored by the XY '
-                                            'Section view, which always '
-                                            "sections at each floor's "
-                                            'height.\n'
-                                            'Accepted so that shared '
-                                            'configurations validate.\n',
-                             'oneOf': [{'enum': ['preserve', 'flatten']},
-                                       {'additionalProperties': False,
-                                        'properties': {'flattenTo': {'type': 'number'}},
-                                        'required': ['flattenTo'],
-                                        'type': 'object'}]},
-               'levelKey': {'description': 'A level number, as an object '
-                                           'key, e.g. `"1"` or `"-1"`.',
-                            'pattern': '^-?[0-9]+(\\.[0-9]+)?$',
-                            'type': 'string'},
-               'match': {'additionalProperties': False,
-                         'description': 'Restricts to features whose '
-                                        'property value (or any value, for '
-                                        'an array) equals one of '
-                                        '`values`.\n'
-                                        'String values may be literals, '
-                                        'CURIEs expanded against the '
-                                        "document's own `@context`, or "
-                                        'full URIs; both sides are '
-                                        'expanded before comparing.\n'
-                                        'Numbers and booleans compare as '
-                                        'themselves (e.g. '
-                                        '`properties.floors` values).\n',
-                         'properties': {'property': {'description': 'Dot-separated '
-                                                                    'path '
-                                                                    'into '
-                                                                    'the '
-                                                                    'feature, '
+    {'$schema': 'https://json-schema.org/draft/2020-12/schema',
+     'title': 'XY section viewer configuration',
+     'description': 'Per-block configuration for the XYSectionPlugin, the '
+                    'bblocks-viewer "XY Section" view of topo-feature '
+                    'documents (one horizontal section per floor level).\n'
+                    'A block declares it as a `resources` entry in its '
+                    '`bblock.json` with the role '
+                    '`https://github.com/ogcincubator/bblocks-xy-section-viewer/role/viewer-config`.\n'
+                    '\n'
+                    '`rules`, `defaults` and `kindOrder` are the '
+                    'rule-engine configuration shared with the Three.js '
+                    'TopoFeaturePlugin and the Cesium globe view, so a '
+                    'configuration written for either validates here; '
+                    '`xySection` holds the section-only options.\n'
+                    'Every member is optional: an omitted `rules` keeps '
+                    "the plugin's built-in rules (solids and open shells "
+                    'sectioned, no parcels).\n',
+     'type': 'object',
+     'additionalProperties': False,
+     'properties': {'rules': {'description': 'Ordered rules.\n'
+                                             'For each feature, the first '
+                                             'rule whose `source` is the '
+                                             'collection it came from and '
+                                             'whose `match` (if any) '
+                                             'applies decides how it is '
+                                             'drawn; a feature no rule '
+                                             'claims is not drawn.\n'
+                                             'A non-empty list replaces '
+                                             'the built-in rules '
+                                             'entirely.\n',
+                              'type': 'array',
+                              'items': {'$ref': '#/$defs/rule'}},
+                    'defaults': {'description': 'Defaults merged under '
+                                                'every rule; `style` is '
+                                                'merged key by key.',
+                                 'type': 'object',
+                                 'additionalProperties': False,
+                                 'properties': {'style': {'$ref': '#/$defs/style'},
+                                                'elevation': {'$ref': '#/$defs/elevation'}}},
+                    'kindOrder': {'description': 'Preferred order of '
+                                                 'kinds, for viewers that '
+                                                 'list them.',
+                                  'type': 'array',
+                                  'items': {'type': 'string'}},
+                    'xySection': {'$ref': '#/$defs/xySectionOptions'}},
+     '$defs': {'rule': {'type': 'object',
+                        'additionalProperties': False,
+                        'required': ['source', 'kind', 'geometry'],
+                        'properties': {'source': {'description': 'Top-level '
+                                                                 'collection '
+                                                                 'of the '
+                                                                 'document '
+                                                                 'to '
+                                                                 'classify, '
+                                                                 'e.g. '
+                                                                 '`solids`, '
+                                                                 '`parcels`, '
+                                                                 '`faces`, '
+                                                                 '`rings`, '
+                                                                 'or the '
+                                                                 'derived '
+                                                                 '`surfaces` '
+                                                                 '(shells '
+                                                                 'no solid '
+                                                                 'uses).\n',
+                                                  'type': 'string',
+                                                  'minLength': 1},
+                                       'kind': {'description': 'Identifier '
+                                                               'grouping '
+                                                               'this '
+                                                               "rule's "
+                                                               'features, '
+                                                               'e.g. '
+                                                               '`unit`.',
+                                                'type': 'string',
+                                                'minLength': 1},
+                                       'group': {'description': 'Groups '
+                                                                'several '
+                                                                'kinds '
+                                                                'under one '
+                                                                'heading '
+                                                                'and '
+                                                                'select-all. '
+                                                                'Defaults '
+                                                                'to '
+                                                                '`kind`.',
+                                                 'type': 'string',
+                                                 'minLength': 1},
+                                       'kindLabel': {'description': 'Human-readable '
+                                                                    'name '
+                                                                    'for '
+                                                                    'this '
+                                                                    'kind, '
                                                                     'e.g. '
-                                                                    '`properties.parcelState`.',
-                                                     'minLength': 1,
+                                                                    '`Principal '
+                                                                    'units`.',
                                                      'type': 'string'},
-                                        'values': {'items': {'type': ['string',
-                                                                      'number',
-                                                                      'boolean']},
-                                                   'minItems': 1,
-                                                   'type': 'array'}},
-                         'required': ['property', 'values'],
-                         'type': 'object'},
-               'rule': {'additionalProperties': False,
-                        'properties': {'elevation': {'$ref': '#/$defs/elevation'},
                                        'geometry': {'description': 'How '
                                                                    'the '
                                                                    "feature's "
@@ -151,50 +148,8 @@ Failed validating 'additionalProperties' in schema:
                                                              'polygon',
                                                              'face',
                                                              'ring']},
-                                       'group': {'description': 'Groups '
-                                                                'several '
-                                                                'kinds '
-                                                                'under one '
-                                                                'heading '
-                                                                'and '
-                                                                'select-all. '
-                                                                'Defaults '
-                                                                'to '
-                                                                '`kind`.',
-                                                 'minLength': 1,
-                                                 'type': 'string'},
-                                       'initiallyVisible': {'description': 'Whether '
-                                                                           'the '
-                                                                           'feature '
-                                                                           'is '
-                                                                           'shown '
-                                                                           'when '
-                                                                           'the '
-                                                                           'view '
-                                                                           'opens. '
-                                                                           'Default '
-                                                                           'true.',
-                                                            'type': 'boolean'},
-                                       'kind': {'description': 'Identifier '
-                                                               'grouping '
-                                                               'this '
-                                                               "rule's "
-                                                               'features, '
-                                                               'e.g. '
-                                                               '`unit`.',
-                                                'minLength': 1,
-                                                'type': 'string'},
-                                       'kindLabel': {'description': 'Human-readable '
-                                                                    'name '
-                                                                    'for '
-                                                                    'this '
-                                                                    'kind, '
-                                                                    'e.g. '
-                                                                    '`Principal '
-                                                                    'units`.',
-                                                     'type': 'string'},
-                                       'label': {'additionalProperties': False,
-                                                 'description': 'Where a '
+                                       'match': {'$ref': '#/$defs/match'},
+                                       'label': {'description': 'Where a '
                                                                 "feature's "
                                                                 'label '
                                                                 'comes '
@@ -224,34 +179,56 @@ Failed validating 'additionalProperties' in schema:
                                                                 'description, '
                                                                 'then '
                                                                 'name.\n',
-                                                 'properties': {'fallback': {'type': 'string'},
-                                                                'properties': {'items': {'type': 'string'},
-                                                                               'type': 'array'}},
-                                                 'type': 'object'},
-                                       'match': {'$ref': '#/$defs/match'},
-                                       'source': {'description': 'Top-level '
-                                                                 'collection '
-                                                                 'of the '
-                                                                 'document '
-                                                                 'to '
-                                                                 'classify, '
-                                                                 'e.g. '
-                                                                 '`solids`, '
-                                                                 '`parcels`, '
-                                                                 '`faces`, '
-                                                                 '`rings`, '
-                                                                 'or the '
-                                                                 'derived '
-                                                                 '`surfaces` '
-                                                                 '(shells '
-                                                                 'no solid '
-                                                                 'uses).\n',
-                                                  'minLength': 1,
-                                                  'type': 'string'},
-                                       'style': {'$ref': '#/$defs/style'}},
-                        'required': ['source', 'kind', 'geometry'],
-                        'type': 'object'},
-               'style': {'additionalProperties': False,
+                                                 'type': 'object',
+                                                 'additionalProperties': False,
+                                                 'properties': {'properties': {'type': 'array',
+                                                                               'items': {'type': 'string'}},
+                                                                'fallback': {'type': 'string'}}},
+                                       'style': {'$ref': '#/$defs/style'},
+                                       'initiallyVisible': {'description': 'Whether '
+                                                                           'the '
+                                                                           'feature '
+                                                                           'is '
+                                                                           'shown '
+                                                                           'when '
+                                                                           'the '
+                                                                           'view '
+                                                                           'opens. '
+                                                                           'Default '
+                                                                           'true.',
+                                                            'type': 'boolean'},
+                                       'elevation': {'$ref': '#/$defs/elevation'}}},
+               'match': {'description': 'Restricts to features whose '
+                                        'property value (or any value, for '
+                                        'an array) equals one of '
+                                        '`values`.\n'
+                                        'String values may be literals, '
+                                        'CURIEs expanded against the '
+                                        "document's own `@context`, or "
+                                        'full URIs; both sides are '
+                                        'expanded before comparing.\n'
+                                        'Numbers and booleans compare as '
+                                        'themselves (e.g. '
+                                        '`properties.floors` values).\n',
+                         'type': 'object',
+                         'additionalProperties': False,
+                         'required': ['property', 'values'],
+                         'properties': {'property': {'description': 'Dot-separated '
+                                                                    'path '
+                                                                    'into '
+                                                                    'the '
+                                                                    'feature, '
+                                                                    'e.g. '
+                                                                    '`properties.parcelState`.',
+                                                     'type': 'string',
+                                                     'minLength': 1},
+                                        'values': {'type': 'array',
+                                                   'minItems': 1,
+                                                   'items': {'type': ['string',
+                                                                      'number',
+                                                                      'boolean']}}}},
+               'style': {'type': 'object',
+                         'additionalProperties': False,
                          'properties': {'color': {'description': 'Fill and '
                                                                  'outline '
                                                                  'colour: '
@@ -270,6 +247,19 @@ Failed validating 'additionalProperties' in schema:
                                                                  'fixed '
                                                                  'palette.\n',
                                                   'type': 'string'},
+                                        'opacity': {'description': 'Fill '
+                                                                   'opacity, '
+                                                                   '0 '
+                                                                   '(transparent) '
+                                                                   'to 1 '
+                                                                   '(opaque). '
+                                                                   'Default '
+                                                                   '0.45 '
+                                                                   'for '
+                                                                   'sections.',
+                                                    'type': 'number',
+                                                    'minimum': 0,
+                                                    'maximum': 1},
                                         'lineColor': {'description': 'Outline '
                                                                      'colour, '
                                                                      'as '
@@ -281,26 +271,137 @@ Failed validating 'additionalProperties' in schema:
                                                                      'colour.',
                                                       'type': 'string'},
                                         'lineStyle': {'enum': ['solid',
-                                                               'dashed']},
-                                        'opacity': {'description': 'Fill '
-                                                                   'opacity, '
-                                                                   '0 '
-                                                                   '(transparent) '
-                                                                   'to 1 '
-                                                                   '(opaque). '
-                                                                   'Default '
-                                                                   '0.45 '
-                                                                   'for '
-                                                                   'sections.',
-                                                    'maximum': 1,
-                                                    'minimum': 0,
-                                                    'type': 'number'}},
-                         'type': 'object'},
-               'xySectionOptions': {'additionalProperties': False,
-                                    'description': 'Section-only options. '
+                                                               'dashed']}}},
+               'elevation': {'description': 'Used by the 3D and globe '
+                                            'views; ignored by the XY '
+                                            'Section view, which always '
+                                            "sections at each floor's "
+                                            'height.\n'
+                                            'Accepted so that shared '
+                                            'configurations validate.\n',
+                             'oneOf': [{'enum': ['preserve', 'flatten']},
+                                       {'type': 'object',
+                                        'additionalProperties': False,
+                                        'required': ['flattenTo'],
+                                        'properties': {'flattenTo': {'type': 'number'}}}]},
+               'levelKey': {'description': 'A level number, as an object '
+                                           'key, e.g. `"1"` or `"-1"`.',
+                            'type': 'string',
+                            'pattern': '^-?[0-9]+(\\.[0-9]+)?$'},
+               'xySectionOptions': {'description': 'Section-only options. '
                                                    'Every member is '
                                                    'optional.',
-                                    'properties': {'boundary': {'description': 'Ordered '
+                                    'type': 'object',
+                                    'additionalProperties': False,
+                                    'properties': {'levelProperty': {'description': 'Dot-separated '
+                                                                                    'path '
+                                                                                    'on '
+                                                                                    'each '
+                                                                                    'solid '
+                                                                                    'giving '
+                                                                                    'the '
+                                                                                    'floor '
+                                                                                    'level '
+                                                                                    'number(s) '
+                                                                                    'it '
+                                                                                    'is '
+                                                                                    'on '
+                                                                                    '— '
+                                                                                    'a '
+                                                                                    'number '
+                                                                                    'or '
+                                                                                    'an '
+                                                                                    'array '
+                                                                                    'of '
+                                                                                    'numbers.\n'
+                                                                                    'Default '
+                                                                                    '`properties.floors`.\n',
+                                                                     'type': 'string',
+                                                                     'minLength': 1},
+                                                   'levelLabels': {'description': 'Tab '
+                                                                                  'label '
+                                                                                  'per '
+                                                                                  'level, '
+                                                                                  'e.g. '
+                                                                                  '`{ '
+                                                                                  '"1": '
+                                                                                  '"Ground '
+                                                                                  'floor" '
+                                                                                  '}`. '
+                                                                                  'Default '
+                                                                                  '`Level '
+                                                                                  '<n>`.',
+                                                                   'type': 'object',
+                                                                   'propertyNames': {'$ref': '#/$defs/levelKey'},
+                                                                   'additionalProperties': {'type': 'string',
+                                                                                            'minLength': 1}},
+                                                   'sectionZ': {'description': 'Section '
+                                                                               'height '
+                                                                               'in '
+                                                                               'metres '
+                                                                               'per '
+                                                                               'level, '
+                                                                               'on '
+                                                                               'the '
+                                                                               "document's "
+                                                                               'vertical '
+                                                                               'datum.\n'
+                                                                               'Default: '
+                                                                               'the '
+                                                                               'mid-height '
+                                                                               'of '
+                                                                               'the '
+                                                                               'solids '
+                                                                               'listed '
+                                                                               'on '
+                                                                               'that '
+                                                                               'level '
+                                                                               'alone.\n',
+                                                                'type': 'object',
+                                                                'propertyNames': {'$ref': '#/$defs/levelKey'},
+                                                                'additionalProperties': {'type': 'number'}},
+                                                   'showContext': {'description': 'Whether '
+                                                                                  'lower '
+                                                                                  'floors '
+                                                                                  'are '
+                                                                                  'drawn, '
+                                                                                  'faded, '
+                                                                                  'under '
+                                                                                  'each '
+                                                                                  'section '
+                                                                                  'when '
+                                                                                  'the '
+                                                                                  'view '
+                                                                                  'opens. '
+                                                                                  'Default '
+                                                                                  'false.',
+                                                                   'type': 'boolean'},
+                                                   'padding': {'description': 'Metres '
+                                                                              'of '
+                                                                              'margin '
+                                                                              'around '
+                                                                              'the '
+                                                                              'drawing. '
+                                                                              'Default '
+                                                                              '2.',
+                                                               'type': 'number',
+                                                               'minimum': 0},
+                                                   'grid': {'description': '`true` '
+                                                                           '(default, '
+                                                                           'automatic '
+                                                                           'spacing), '
+                                                                           '`false` '
+                                                                           '(no '
+                                                                           'grid), '
+                                                                           'or '
+                                                                           'a '
+                                                                           'spacing '
+                                                                           'in '
+                                                                           'metres.',
+                                                            'oneOf': [{'type': 'boolean'},
+                                                                      {'type': 'number',
+                                                                       'exclusiveMinimum': 0}]},
+                                                   'boundary': {'description': 'Ordered '
                                                                                'choices '
                                                                                'for '
                                                                                'the '
@@ -334,8 +435,8 @@ Failed validating 'additionalProperties' in schema:
                                                                                'draws '
                                                                                'no '
                                                                                'boundary.\n',
-                                                                'items': {'$ref': '#/$defs/boundaryEntry'},
-                                                                'type': 'array'},
+                                                                'type': 'array',
+                                                                'items': {'$ref': '#/$defs/boundaryEntry'}},
                                                    'exclude': {'description': 'Solids '
                                                                               'never '
                                                                               'sectioned: '
@@ -366,173 +467,73 @@ Failed validating 'additionalProperties' in schema:
                                                                               '`[]` '
                                                                               'excludes '
                                                                               'nothing.\n',
-                                                               'items': {'additionalProperties': False,
-                                                                         'properties': {'property': {'minLength': 1,
-                                                                                                     'type': 'string'},
-                                                                                        'source': {'minLength': 1,
-                                                                                                   'type': 'string'}},
+                                                               'type': 'array',
+                                                               'items': {'type': 'object',
+                                                                         'additionalProperties': False,
                                                                          'required': ['source',
                                                                                       'property'],
-                                                                         'type': 'object'},
-                                                               'type': 'array'},
-                                                   'grid': {'description': '`true` '
-                                                                           '(default, '
-                                                                           'automatic '
-                                                                           'spacing), '
-                                                                           '`false` '
-                                                                           '(no '
-                                                                           'grid), '
-                                                                           'or '
-                                                                           'a '
-                                                                           'spacing '
-                                                                           'in '
-                                                                           'metres.',
-                                                            'oneOf': [{'type': 'boolean'},
-                                                                      {'exclusiveMinimum': 0,
-                                                                       'type': 'number'}]},
-                                                   'levelLabels': {'additionalProperties': {'minLength': 1,
-                                                                                            'type': 'string'},
-                                                                   'description': 'Tab '
-                                                                                  'label '
-                                                                                  'per '
-                                                                                  'level, '
-                                                                                  'e.g. '
-                                                                                  '`{ '
-                                                                                  '"1": '
-                                                                                  '"Ground '
-                                                                                  'floor" '
-                                                                                  '}`. '
-                                                                                  'Default '
-                                                                                  '`Level '
-                                                                                  '<n>`.',
-                                                                   'propertyNames': {'$ref': '#/$defs/levelKey'},
-                                                                   'type': 'object'},
-                                                   'levelProperty': {'description': 'Dot-separated '
-                                                                                    'path '
-                                                                                    'on '
-                                                                                    'each '
-                                                                                    'solid '
-                                                                                    'giving '
-                                                                                    'the '
-                                                                                    'floor '
-                                                                                    'level '
-                                                                                    'number(s) '
-                                                                                    'it '
-                                                                                    'is '
-                                                                                    'on '
-                                                                                    '— '
-                                                                                    'a '
-                                                                                    'number '
-                                                                                    'or '
-                                                                                    'an '
-                                                                                    'array '
-                                                                                    'of '
-                                                                                    'numbers.\n'
-                                                                                    'Default '
-                                                                                    '`properties.floors`.\n',
-                                                                     'minLength': 1,
-                                                                     'type': 'string'},
-                                                   'padding': {'description': 'Metres '
-                                                                              'of '
-                                                                              'margin '
-                                                                              'around '
-                                                                              'the '
-                                                                              'drawing. '
-                                                                              'Default '
-                                                                              '2.',
-                                                               'minimum': 0,
-                                                               'type': 'number'},
-                                                   'sectionZ': {'additionalProperties': {'type': 'number'},
-                                                                'description': 'Section '
-                                                                               'height '
-                                                                               'in '
-                                                                               'metres '
-                                                                               'per '
-                                                                               'level, '
-                                                                               'on '
-                                                                               'the '
-                                                                               "document's "
-                                                                               'vertical '
-                                                                               'datum.\n'
-                                                                               'Default: '
-                                                                               'the '
-                                                                               'mid-height '
-                                                                               'of '
-                                                                               'the '
-                                                                               'solids '
-                                                                               'listed '
-                                                                               'on '
-                                                                               'that '
-                                                                               'level '
-                                                                               'alone.\n',
-                                                                'propertyNames': {'$ref': '#/$defs/levelKey'},
-                                                                'type': 'object'},
-                                                   'showContext': {'description': 'Whether '
-                                                                                  'lower '
-                                                                                  'floors '
-                                                                                  'are '
-                                                                                  'drawn, '
-                                                                                  'faded, '
-                                                                                  'under '
-                                                                                  'each '
-                                                                                  'section '
-                                                                                  'when '
-                                                                                  'the '
-                                                                                  'view '
-                                                                                  'opens. '
-                                                                                  'Default '
-                                                                                  'false.',
-                                                                   'type': 'boolean'}},
-                                    'type': 'object'}},
-     '$schema': 'https://json-schema.org/draft/2020-12/schema',
-     'additionalProperties': False,
-     'description': 'Per-block configuration for the XYSectionPlugin, the '
-                    'bblocks-viewer "XY Section" view of topo-feature '
-                    'documents (one horizontal section per floor level).\n'
-                    'A block declares it as a `resources` entry in its '
-                    '`bblock.json` with the role '
-                    '`https://github.com/ogcincubator/bblocks-xy-section-viewer/role/viewer-config`.\n'
-                    '\n'
-                    '`rules`, `defaults` and `kindOrder` are the '
-                    'rule-engine configuration shared with the Three.js '
-                    'TopoFeaturePlugin and the Cesium globe view, so a '
-                    'configuration written for either validates here; '
-                    '`xySection` holds the section-only options.\n'
-                    'Every member is optional: an omitted `rules` keeps '
-                    "the plugin's built-in rules (solids and open shells "
-                    'sectioned, no parcels).\n',
-     'properties': {'defaults': {'additionalProperties': False,
-                                 'description': 'Defaults merged under '
-                                                'every rule; `style` is '
-                                                'merged key by key.',
-                                 'properties': {'elevation': {'$ref': '#/$defs/elevation'},
-                                                'style': {'$ref': '#/$defs/style'}},
-                                 'type': 'object'},
-                    'kindOrder': {'description': 'Preferred order of '
-                                                 'kinds, for viewers that '
-                                                 'list them.',
-                                  'items': {'type': 'string'},
-                                  'type': 'array'},
-                    'rules': {'description': 'Ordered rules.\n'
-                                             'For each feature, the first '
-                                             'rule whose `source` is the '
-                                             'collection it came from and '
-                                             'whose `match` (if any) '
-                                             'applies decides how it is '
-                                             'drawn; a feature no rule '
-                                             'claims is not drawn.\n'
-                                             'A non-empty list replaces '
-                                             'the built-in rules '
-                                             'entirely.\n',
-                              'items': {'$ref': '#/$defs/rule'},
-                              'type': 'array'},
-                    'xySection': {'$ref': '#/$defs/xySectionOptions'}},
-     'title': 'XY section viewer configuration',
-     'type': 'object',
-     'x-bblocks-metadata': {'dateOfLastChange': '2026-09-30',
-                            'itemIdentifier': 'ogc.bbr.xysection.xySectionViewerConfig',
+                                                                         'properties': {'source': {'type': 'string',
+                                                                                                   'minLength': 1},
+                                                                                        'property': {'type': 'string',
+                                                                                                     'minLength': 1}}}}}},
+               'boundaryEntry': {'type': 'object',
+                                 'additionalProperties': False,
+                                 'properties': {'source': {'description': 'Collection '
+                                                                          'to '
+                                                                          'choose '
+                                                                          'from. '
+                                                                          'Default '
+                                                                          '`parcels`.',
+                                                           'type': 'string',
+                                                           'minLength': 1},
+                                                'match': {'$ref': '#/$defs/match'},
+                                                'follow': {'description': 'Instead '
+                                                                          'of '
+                                                                          'drawing '
+                                                                          'the '
+                                                                          'matched '
+                                                                          'feature, '
+                                                                          'follow '
+                                                                          'its '
+                                                                          '`topology.relationships` '
+                                                                          'entry '
+                                                                          'with '
+                                                                          'this '
+                                                                          '`role` '
+                                                                          'to '
+                                                                          'the '
+                                                                          'feature '
+                                                                          'its '
+                                                                          '`href` '
+                                                                          'names '
+                                                                          '(in '
+                                                                          '`source`, '
+                                                                          'default '
+                                                                          'the '
+                                                                          'same '
+                                                                          'collection), '
+                                                                          'e.g. '
+                                                                          'from '
+                                                                          'a '
+                                                                          'strata '
+                                                                          'scheme '
+                                                                          'to '
+                                                                          'its '
+                                                                          'containing '
+                                                                          'primary '
+                                                                          'parcel.\n',
+                                                           'type': 'object',
+                                                           'additionalProperties': False,
+                                                           'required': ['role'],
+                                                           'properties': {'role': {'type': 'string',
+                                                                                   'minLength': 1},
+                                                                          'source': {'type': 'string',
+                                                                                     'minLength': 1}}}}}},
+     'x-bblocks-metadata': {'itemIdentifier': 'ogc.bbr.xysection.xySectionViewerConfig',
                             'register': 'https://andrewhunter2066.github.io/bblocks-xy-section-viewer/build/register.json',
-                            'version': '0.1'}}
+                            'version': '0.1',
+                            'dateOfLastChange': '2026-12-01'},
+     '$id': 'file:///github/workspace/build/annotated/bbr/xysection/xySectionViewerConfig/schema.yaml'}
 
 On instance:
     {'ruls': []}

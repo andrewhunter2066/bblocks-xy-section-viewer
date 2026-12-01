@@ -1,5 +1,5 @@
 Validation report for ogc.bbr.xysection.xySectionViewerConfig - XY section viewer configuration
-Generated 2026-11-03T09:55:15.267789+00:00
+Generated 2026-12-01T10:16:21.565042+00:00
 === General ===
 Test was expected to fail and it did.
 === End General ===
@@ -14,7 +14,7 @@ Using zero-grid-fail.json from test resources
 ValidationError: 0 is less than or equal to the minimum of 0
 
 Failed validating 'exclusiveMinimum' in schema[1]:
-    {'exclusiveMinimum': 0, 'type': 'number'}
+    {'type': 'number', 'exclusiveMinimum': 0}
 
 On instance:
     0

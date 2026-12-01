@@ -1,5 +1,5 @@
 Validation report for ogc.bbr.xysection.xySectionViewerConfig - XY section viewer configuration
-Generated 2026-11-03T09:55:15.256524+00:00
+Generated 2026-12-01T10:16:21.555319+00:00
 === General ===
 Test was expected to fail and it did.
 === End General ===
@@ -14,16 +14,16 @@ Using follow-without-role-fail.json from test resources
 ValidationError: 'role' is a required property
 
 Failed validating 'required' in schema['properties']['xySection']['properties']['boundary']['items']['properties']['follow']:
-    {'additionalProperties': False,
-     'description': 'Instead of drawing the matched feature, follow its '
+    {'description': 'Instead of drawing the matched feature, follow its '
                     '`topology.relationships` entry with this `role` to '
                     'the feature its `href` names (in `source`, default '
                     'the same collection), e.g. from a strata scheme to '
                     'its containing primary parcel.\n',
-     'properties': {'role': {'minLength': 1, 'type': 'string'},
-                    'source': {'minLength': 1, 'type': 'string'}},
+     'type': 'object',
+     'additionalProperties': False,
      'required': ['role'],
-     'type': 'object'}
+     'properties': {'role': {'type': 'string', 'minLength': 1},
+                    'source': {'type': 'string', 'minLength': 1}}}
 
 On instance['xySection']['boundary'][0]['follow']:
     {'source': 'parcels'}
