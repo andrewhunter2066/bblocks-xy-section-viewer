@@ -422,10 +422,10 @@ export class SectionView {
 
   _updateCaption() {
     const level = this.model.levels[this.active];
-    const { horizontalCRS, verticalCRS, bearingRotation } = this.model.meta;
+    const { horizontalCRS, verticalDatum, bearingRotation } = this.model.meta;
     const step = gridStep(this.model, this.options.grid);
     const parts = [
-      level && `${level.label}: section at Z = ${level.z.toFixed(3)} m${verticalCRS ? ` (${verticalCRS})` : ''}`,
+      level && `${level.label}: section at Z = ${level.z.toFixed(3)} m${verticalDatum ? ` (${verticalDatum})` : ''}`,
       `${horizontalCRS ? `${horizontalCRS}, ` : ''}easting/northing in metres`,
       step && `grid ${step} m`,
       bearingRotation != null && `bearing rotation ${bearingRotation}° not applied`,

@@ -11,7 +11,7 @@ That module is treated as a specification, not a reference implementation: it pr
 
 ### Coordinates
 
-Each point feature's `place`, projected horizontal coordinates (CRS named by the document's `horizontalCRS`) and a height on the datum named by `verticalCRS`, is used as-is.
+Each point feature's `place`, projected horizontal coordinates (CRS named by the document's `horizontalCRS`) and a height on the datum named by `verticalDatum` (or, in documents written before 2026-12, the undefined `verticalCRS`), is used as-is.
 There is no proj4 and no geoid model, and GeoJSON (WGS84) `geometry` element is never read.
 Higher-order features (edges, rings, faces, shells, solids, parcels, all `geometry: null`) are assembled from the points they reference, faces through `topology.directed_references`.
 `bearingRotation` is displayed, not applied.
