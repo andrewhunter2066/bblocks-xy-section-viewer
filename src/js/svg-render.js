@@ -156,11 +156,11 @@ export function renderSectionSvg(model, level, options = {}) {
 
 // A standalone file's <desc>: what the drawing is and how to read its coordinates.
 function describe(model, entry) {
-  const { name, horizontalCRS, verticalCRS, bearingRotation } = model.meta;
+  const { name, horizontalCRS, verticalDatum, bearingRotation } = model.meta;
   const [e, n] = model.origin;
   const lines = [
     name && `Document: ${name}`,
-    entry && `${entry.label}: horizontal section at Z = ${entry.z.toFixed(3)} m${verticalCRS ? ` (${verticalCRS})` : ''}`,
+    entry && `${entry.label}: horizontal section at Z = ${entry.z.toFixed(3)} m${verticalDatum ? ` (${verticalDatum})` : ''}`,
     horizontalCRS && `Horizontal CRS: ${horizontalCRS}`,
     `Drawing units are metres; drawing point (x, y) is easting ${num(e)} + x, northing ${num(n)} − y. Grid north is up.`,
     bearingRotation != null && `Bearing rotation ${bearingRotation}° (not applied).`,

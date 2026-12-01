@@ -201,7 +201,9 @@ export function buildSectionModel(data, { config, xySection }) {
     meta: {
       name: data?.name ?? data?.id ?? '',
       horizontalCRS: typeof data?.horizontalCRS === 'string' ? data.horizontalCRS : null,
-      verticalCRS: typeof data?.verticalCRS === 'string' ? data.verticalCRS : null,
+      // verticalDatum is the 3D CSDM member; verticalCRS, which it does not define,
+      // is read from documents written before 2026-12 (UI-21).
+      verticalDatum: [data?.verticalDatum, data?.verticalCRS].find(v => typeof v === 'string' && v.trim()) ?? null,
       bearingRotation: Number.isFinite(data?.bearingRotation) ? data.bearingRotation : null,
     },
     levels,

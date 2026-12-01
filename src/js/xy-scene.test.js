@@ -134,8 +134,18 @@ test('initiallyVisible: false carries through to the record', () => {
 });
 
 test('meta carries the document name, CRS and bearing rotation', () => {
+  // The fixture still uses the deprecated verticalCRS member.
   const m = model(loadFixture(BUILT_STRATA));
-  assert.deepEqual(m.meta, { name: 'SP83687', horizontalCRS: 'epsg:7850', verticalCRS: 'epsg:5711', bearingRotation: -0.54 });
+  assert.deepEqual(m.meta, { name: 'SP83687', horizontalCRS: 'epsg:7850', verticalDatum: 'epsg:5711', bearingRotation: -0.54 });
+});
+
+test('meta reads verticalDatum, before the deprecated verticalCRS', () => {
+  const doc = loadFixture(BUILT_STRATA);
+  delete doc.verticalCRS;
+  assert.equal(model({ ...doc, verticalDatum: 'epsg:5711' }).meta.verticalDatum, 'epsg:5711');
+  assert.equal(model({ ...doc, verticalDatum: 'epsg:5711', verticalCRS: 'epsg:9999' }).meta.verticalDatum, 'epsg:5711');
+  assert.equal(model({ ...doc, verticalDatum: ' ', verticalCRS: 'epsg:5711' }).meta.verticalDatum, 'epsg:5711');
+  assert.equal(model(doc).meta.verticalDatum, null);
 });
 
 test('contextLevels lists every lower level', () => {
